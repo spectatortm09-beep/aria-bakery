@@ -81,8 +81,9 @@ export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
             </span>
           </div>
 
-          <h1 className="hero-title">
-            Живые десерты, <em>честный кофе</em> и торты, за которые не стыдно
+          <h1 className="hero-title hero-brand-display">
+            АриЯ
+            <span className="hero-brand-sub">мастерская сладостей и кафе</span>
           </h1>
 
           <AnimatePresence mode="wait">
