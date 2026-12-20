@@ -581,6 +581,299 @@
   color: var(--accent-brick);
 }
 
+/* ================== BRANCH INTERIOR SHOWCASE IN MENU ================== */
+.branch-interior-showcase {
+  margin-top: 28px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.interior-photos-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 12px;
+}
+
+.interior-photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 16 / 9.2;
+  background: var(--bg-chalk);
+}
+
+.interior-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-craft);
+}
+
+.interior-photo-card:hover .interior-photo-img {
+  transform: scale(1.04);
+}
+
+.interior-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  background: linear-gradient(180deg, transparent 50%, rgba(22, 16, 12, 0.72) 100%);
+}
+
+.interior-caption-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 248, 242, 0.92);
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.interior-meta-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 6px 2px;
+}
+
+.interior-meta-strip strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin-right: 10px;
+}
+
+.interior-meta-strip > div > span {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.interior-meta-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.interior-meta-right span,
+.interior-meta-right a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.interior-meta-right a:hover {
+  color: var(--accent-brick);
+}
+
+/* Фото-карточки позиций меню */
+.menu-item-card.has-photo-layout {
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-paper-deep);
+}
+
+.menu-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-craft);
+}
+
+.menu-item-card:hover .menu-card-img {
+  transform: scale(1.05);
+}
+
+.menu-card-price-float {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.menu-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+/* ================== CUSTOM CAKE BANNER ================== */
+.custom-cake-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 34px;
+  padding: 28px 32px;
+  background: var(--bg-chalk);
+  color: var(--ink-on-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.custom-cake-banner .eyebrow {
+  color: var(--accent-brass);
+}
+
+.custom-cake-banner h3 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.custom-cake-banner p {
+  margin: 8px 0 0;
+  max-width: 54ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(247, 240, 229, 0.78);
+}
+
+.custom-cake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.custom-cake-actions .btn-ghost {
+  background: rgba(252, 248, 242, 0.08);
+  border-color: rgba(247, 240, 229, 0.34);
+  color: var(--ink-on-dark);
+}
+
+.custom-cake-actions .btn-ghost:hover {
+  background: rgba(252, 248, 242, 0.16);
+}
+
+/* ================== UNIFIED CAKE ORDER MODAL ================== */
+.lightbox-card.is-cake-order {
+  width: min(980px, 100%);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+}
+
+.lightbox-card.is-custom-order {
+  width: min(560px, 100%);
+  grid-template-columns: 1fr;
+}
+
+.modal-order-col {
+  justify-content: flex-start;
+  padding: 26px 28px;
+}
+
+.modal-order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-order-form h3 {
+  margin: 6px 0 0;
+  font-size: 1.9rem;
+}
+
+.modal-order-desc {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.modal-price-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-chalk);
+  color: var(--ink-on-dark);
+  border-radius: 14px;
+}
+
+.modal-price-banner small {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(247, 240, 229, 0.68);
+}
+
+.modal-price-banner strong {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+
+.modal-servings-pill {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 248, 242, 0.14);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.control-group.compact {
+  gap: 6px;
+}
+
+.modal-fulfillment-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-fulfillment-row .cat-pill {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.modal-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.modal-submit-row .btn-brick {
+  flex: 1;
+}
+
+.modal-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 0;
+}
+
+@media (max-width: 720px) {
+  .interior-photos-grid {
+    grid-template-columns: 1fr;
+  }
+  .lightbox-card.is-cake-order {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ================== MENU ================== */
 .menu-header-row {
   display: flex;

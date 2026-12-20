@@ -58,6 +58,7 @@ export interface CakePortfolioItem {
   filling_name: string;
   suggested_decor_slugs: string[];
   image_url: string | null;
+  cutaway_image_url: string | null;
   is_featured: boolean;
 }
 

@@ -33,7 +33,8 @@ class Branch(SluggedNamedModel):
     instagram_handle = models.CharField("Instagram", max_length=64, blank=True)
     latitude = models.FloatField("Широта", default=44.1512)
     longitude = models.FloatField("Долгота", default=43.4715)
-    image = models.ImageField("Фото точки", upload_to="branches/", blank=True, null=True)
+    image = models.ImageField("Фото точки (интерьер 1)", upload_to="branches/", blank=True, null=True)
+    secondary_image = models.ImageField("Фото точки (интерьер 2)", upload_to="branches/", blank=True, null=True)
     is_cake_pickup_available = models.BooleanField("Выдача заказных тортов", default=True)
 
     class Meta(SluggedNamedModel.Meta):

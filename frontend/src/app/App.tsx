@@ -13,7 +13,6 @@ import { MenuSection } from "../modules/menu/components/MenuSection";
 import type { MenuCategory, MenuItem } from "../modules/menu/types";
 import { bakeryApiService } from "../modules/gallery/BakeryApiService";
 import { GallerySection } from "../modules/gallery/components/GallerySection";
-import { CakeOrderSection } from "../modules/cake-builder/components/CakeOrderSection";
 import { cakeDraftStore } from "../modules/cake-builder/domain/CakeDraftStore";
 import type {
   BuilderConfig,
@@ -113,17 +112,6 @@ export function App() {
     document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
   }, []);
 
-  const handleOrderCakeFromGallery = useCallback(
-    (item: CakePortfolioItem) => {
-      if (!builderConfig) return;
-      handleUpdateDraft((prev) =>
-        cakeDraftStore.applyPortfolioReference(prev, item, builderConfig),
-      );
-      document.getElementById("order")?.scrollIntoView({ behavior: "smooth" });
-    },
-    [builderConfig, handleUpdateDraft],
-  );
-
   const handleOrderCreated = useCallback(() => {
     handleUpdateDraft((prev) => cakeDraftStore.resetContactFields(prev));
   }, [handleUpdateDraft]);
@@ -178,13 +166,7 @@ export function App() {
 
               <GallerySection
                 items={portfolio}
-                fillings={builderConfig?.fillings ?? []}
-                onOrderCake={handleOrderCakeFromGallery}
-              />
-
-              <CakeOrderSection
                 config={builderConfig}
-                portfolio={portfolio}
                 branches={branches}
                 draft={draft}
                 onUpdateDraft={handleUpdateDraft}

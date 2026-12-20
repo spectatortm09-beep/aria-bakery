@@ -22,5 +22,6 @@ export interface Branch {
   latitude: number;
   longitude: number;
   image_url: string | null;
+  secondary_image_url: string | null;
   is_cake_pickup_available: boolean;
 }

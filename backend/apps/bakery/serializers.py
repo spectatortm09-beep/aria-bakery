@@ -69,6 +69,7 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
     filling_name = serializers.CharField(source="filling.name", read_only=True, default="")
     suggested_decor_slugs = serializers.SerializerMethodField()
     image_url = serializers.SerializerMethodField()
+    cutaway_image_url = serializers.SerializerMethodField()
 
     class Meta:
         model = CakePortfolioItem
@@ -89,6 +90,7 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
             "filling_name",
             "suggested_decor_slugs",
             "image_url",
+            "cutaway_image_url",
             "is_featured",
         )
 
@@ -100,6 +102,12 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
         if obj.image and request:
             return request.build_absolute_uri(obj.image.url)
         return obj.image.url if obj.image else None
+
+    def get_cutaway_image_url(self, obj: CakePortfolioItem) -> str | None:
+        request = self.context.get("request")
+        if obj.cutaway_image and request:
+            return request.build_absolute_uri(obj.cutaway_image.url)
+        return obj.cutaway_image.url if obj.cutaway_image else None
 
 
 class CakeEstimateRequestSerializer(serializers.Serializer):

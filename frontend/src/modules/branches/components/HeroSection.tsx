@@ -61,9 +61,9 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            <a href="#order" className="btn btn-primary">
+            <a href="#gallery" className="btn btn-primary">
               <CakeSlice size={18} />
-              Заказать торт
+              Смотреть торты
             </a>
             <a href="#menu" className="btn btn-ghost">
               <Coffee size={18} />

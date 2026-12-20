@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Flame, MapPin, Search, Sparkles, UtensilsCrossed } from "lucide-react";
+import { Clock, Flame, MapPin, Phone, Search, Sparkles, UtensilsCrossed } from "lucide-react";
 import { Formatters } from "../../../core/Formatters";
 import { ChalkTag } from "../../../shared/components/ChalkTag";
 import { RevealBlock } from "../../../shared/components/RevealBlock";
@@ -18,7 +18,8 @@ interface MenuSectionProps {
 }
 
 /**
- * Интерактивное меню с живым переключением точки, категорий, поиска и меловыми ценниками.
+ * Интерактивное меню с живой сменой фотографий интерьера выбранной точки,
+ * фильтрами категорий, поиском и фото-карточками позиций.
  */
 export function MenuSection({
   branches,
@@ -45,15 +46,30 @@ export function MenuSection({
     [items, effectiveCategory, searchQuery, onlyHits],
   );
 
-  // Визуальный акцент: до 3 хитов с фотографиями вверху меню
-  const featuredPhotos = useMemo(
-    () =>
-      items
-        .filter((item) => item.is_featured && item.image_url)
-        .filter((item, idx, arr) => arr.findIndex((other) => other.image_url === item.image_url) === idx)
-        .slice(0, 3),
-    [items],
-  );
+  // Снимки интерьера конкретной точки — меняются сразу при переключении Пушкина ↔ Калинина
+  const interiorPhotos = useMemo(() => {
+    if (!activeBranch) return [];
+    const list: { url: string; caption: string }[] = [];
+    if (activeBranch.image_url) {
+      list.push({
+        url: activeBranch.image_url,
+        caption:
+          activeBranch.format_type === "full_cafe"
+            ? "Зал кафе на Калинина, 105/1"
+            : "Витрина и стойка на Пушкина, 68",
+      });
+    }
+    if (activeBranch.secondary_image_url) {
+      list.push({
+        url: activeBranch.secondary_image_url,
+        caption:
+          activeBranch.format_type === "full_cafe"
+            ? "Кухня и завтраки на Калинина"
+            : "Кофе-бар и зал на Пушкина",
+      });
+    }
+    return list;
+  }, [activeBranch]);
 
   return (
     <section id="menu" className="section-band section-tinted">
@@ -65,7 +81,7 @@ export function MenuSection({
               Что есть <em>сегодня</em> — без сюрпризов у стойки
             </h2>
             <p className="section-lead">
-              {activeBranch?.tagline ?? "Переключи точку, чтобы увидеть актуальный состав витрины и кухни."}
+              {activeBranch?.tagline ?? "Переключи точку, чтобы увидеть интерьер и актуальное меню."}
             </p>
           </RevealBlock>
 
@@ -100,29 +116,45 @@ export function MenuSection({
           </div>
         </div>
 
-        {/* Подборка ключевых хитов с фото для выбранной точки */}
+        {/* Визуальная витрина интерьера выбранной точки */}
         <AnimatePresence mode="wait">
-          {!isLoading && featuredPhotos.length > 0 && (
+          {activeBranch && interiorPhotos.length > 0 && (
             <motion.div
-              key={activeBranchSlug}
-              className="menu-spotlight-grid"
-              initial={{ opacity: 0, y: 14 }}
+              key={activeBranch.slug}
+              className="branch-interior-showcase"
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             >
-              {featuredPhotos.map((item) => (
-                <div key={item.id} className="spotlight-card">
-                  <img src={item.image_url!} alt={item.name} className="spotlight-img" />
-                  <div className="spotlight-overlay">
-                    <span className="spotlight-cat">{item.category_name}</span>
-                    <div className="spotlight-bottom">
-                      <h3>{item.name}</h3>
-                      <ChalkTag compact>{Formatters.price(item.display_price)}</ChalkTag>
+              <div className="interior-photos-grid">
+                {interiorPhotos.map((photo, idx) => (
+                  <div
+                    key={photo.url}
+                    className={`interior-photo-card ${idx === 0 ? "is-main" : ""}`}
+                  >
+                    <img src={photo.url} alt={photo.caption} className="interior-photo-img" />
+                    <div className="interior-photo-overlay">
+                      <span className="interior-caption-pill">{photo.caption}</span>
                     </div>
                   </div>
+                ))}
+              </div>
+
+              <div className="interior-meta-strip">
+                <div>
+                  <strong>{activeBranch.name}</strong>
+                  <span>{activeBranch.address}</span>
                 </div>
-              ))}
+                <div className="interior-meta-right">
+                  <span>
+                    <Clock size={14} /> {activeBranch.working_hours}
+                  </span>
+                  <a href={Formatters.phoneHref(activeBranch.phone)}>
+                    <Phone size={14} /> {activeBranch.phone}
+                  </a>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -174,7 +206,7 @@ export function MenuSection({
           </div>
         </div>
 
-        {/* Сетка позиций меню в эстетике крафтового листа + меловые ценники */}
+        {/* Карточки позиций меню с фотографиями */}
         {isLoading ? (
           <div className="menu-skeleton-grid">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -208,44 +240,62 @@ export function MenuSection({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className={`menu-item-card ${!item.is_available_here ? "is-stopped" : ""}`}
+                  className={`menu-item-card has-photo-layout ${!item.is_available_here ? "is-stopped" : ""}`}
                 >
-                  <div className="menu-item-top">
-                    <div>
-                      <div className="menu-item-badges">
-                        <span className="menu-avail-label">{item.availability_label}</span>
-                        {item.is_featured && (
-                          <span className="menu-hit-badge">
-                            <Sparkles size={11} /> хит
-                          </span>
-                        )}
+                  {item.image_url && (
+                    <div className="menu-card-media">
+                      <img src={item.image_url} alt={item.name} className="menu-card-img" />
+                      <div className="menu-card-price-float">
+                        <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
+                          {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
+                        </ChalkTag>
                       </div>
-                      <h3 className="menu-item-title">{item.name}</h3>
                     </div>
+                  )}
 
-                    <div className="menu-price-col">
-                      <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
-                        {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
-                      </ChalkTag>
-                      {item.weight_or_volume && (
-                        <span className="menu-weight">{item.weight_or_volume}</span>
+                  <div className="menu-card-content">
+                    <div className="menu-item-top">
+                      <div>
+                        <div className="menu-item-badges">
+                          <span className="menu-avail-label">{item.availability_label}</span>
+                          {item.is_featured && (
+                            <span className="menu-hit-badge">
+                              <Sparkles size={11} /> хит
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="menu-item-title">{item.name}</h3>
+                      </div>
+
+                      {!item.image_url && (
+                        <div className="menu-price-col">
+                          <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
+                            {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
+                          </ChalkTag>
+                          {item.weight_or_volume && (
+                            <span className="menu-weight">{item.weight_or_volume}</span>
+                          )}
+                        </div>
                       )}
                     </div>
-                  </div>
 
-                  <p className="menu-item-desc">{item.description}</p>
+                    <p className="menu-item-desc">{item.description}</p>
 
-                  <div className="menu-item-foot">
-                    <div className="menu-tag-row">
-                      {item.tags.map((tag) => (
-                        <span key={tag} className="paper-tag">
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="menu-item-foot">
+                      <div className="menu-tag-row">
+                        {item.image_url && item.weight_or_volume && (
+                          <span className="paper-tag">{item.weight_or_volume}</span>
+                        )}
+                        {item.tags.map((tag) => (
+                          <span key={tag} className="paper-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {item.branch_note && (
+                        <span className="menu-branch-note">{item.branch_note}</span>
+                      )}
                     </div>
-                    {item.branch_note && (
-                      <span className="menu-branch-note">{item.branch_note}</span>
-                    )}
                   </div>
                 </motion.article>
               ))}
@@ -254,8 +304,7 @@ export function MenuSection({
         )}
 
         <p className="menu-footnote">
-          В реальной версии бариста и администратор обновляют цены, стоп-листы и наличие
-          прямо с телефона через Django-админку.
+          Администратор меняет фото, цены и стоп-листы прямо в Django-админке — без правок кода.
         </p>
       </div>
     </section>

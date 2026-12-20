@@ -18,13 +18,15 @@ class AriaSeeder:
         self.stdout = stdout
         self.seed_dir = Path(settings.MEDIA_ROOT) / "seed"
 
-    def _attach_seed_image(self, instance, filename: str, field_name: str = "image") -> None:
-        """Прикрепляет файл из media/seed, если он существует и поле ещё пусто."""
+    def _attach_seed_image(self, instance, filename: str, field_name: str = "image", replace: bool = False) -> None:
+        """Прикрепляет файл из media/seed, если он существует и поле пусто (или включён replace)."""
         path = self.seed_dir / filename
         field = getattr(instance, field_name)
         if not path.exists():
             return
-        if field and field.name:
+        if field and field.name and not replace:
+            return
+        if field and field.name and Path(field.name).name == filename:
             return
         with path.open("rb") as fh:
             field.save(filename, File(fh), save=True)
@@ -62,7 +64,8 @@ class AriaSeeder:
                 "latitude": 44.1489,
                 "longitude": 43.4624,
                 "sort_order": 1,
-                "seed_image": "showcase_desserts.jpg",
+                "seed_image": "hero_bakery.jpg",
+                "seed_secondary_image": "showcase_desserts.jpg",
             },
             {
                 "slug": "kalinina",
@@ -96,14 +99,18 @@ class AriaSeeder:
                 "longitude": 43.4716,
                 "sort_order": 2,
                 "seed_image": "branch_kalinina.jpg",
+                "seed_secondary_image": "shakshuka.jpg",
             },
         ]
 
         result = {}
         for row in data:
             seed_image = row.pop("seed_image")
+            seed_secondary = row.pop("seed_secondary_image", None)
             branch, _ = Branch.objects.update_or_create(slug=row["slug"], defaults=row)
-            self._attach_seed_image(branch, seed_image)
+            self._attach_seed_image(branch, seed_image, replace=True)
+            if seed_secondary:
+                self._attach_seed_image(branch, seed_secondary, field_name="secondary_image", replace=True)
             result[branch.slug] = branch
         self.stdout.write(f"Точки: {len(result)}")
         return result
@@ -132,7 +139,7 @@ class AriaSeeder:
 
         # (slug, cat, name, price, weight, kind, desc, tags, featured, img, branches_spec)
         items_data = [
-            ("anna-pavlova-cheese", "vitrina", "Анна Павлова (крем-чиз)", 250, "140 г", MenuItem.AvailabilityKind.SHOWCASE, "Хрустящая меренга снаружи, нежное суфле внутри, лёгкий крем-чиз и свежие ягоды.", ["хит", "не приторно"], True, "showcase_desserts.jpg", {"pushkina": (True, None, "Обычно до вечера"), "kalinina": (True, None, "")}),
+            ("anna-pavlova-cheese", "vitrina", "Анна Павлова (крем-чиз)", 250, "140 г", MenuItem.AvailabilityKind.SHOWCASE, "Хрустящая меренга снаружи, нежное суфле внутри, лёгкий крем-чиз и свежие ягоды.", ["хит", "не приторно"], True, "menu_pavlova_cheese.jpg", {"pushkina": (True, None, "Обычно до вечера"), "kalinina": (True, None, "")}),
             ("anna-pavlova", "vitrina", "Анна Павлова классик", 220, "130 г", MenuItem.AvailabilityKind.SHOWCASE, "Воздушная меренга с ягодным конфи и шапкой взбитых сливок.", ["классика"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("zavarnoe", "vitrina", "Заварное с кремом", 150, "110 г", MenuItem.AvailabilityKind.SHOWCASE, "Тонкое заварное тесто и честный заварной крем без маргаринового послевкусия.", ["на витрине"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("raspberry-tart", "vitrina", "Малиновый тарт", 250, "125 г", MenuItem.AvailabilityKind.SHOWCASE, "Рассыпчатая песочная корзинка, ванильный крем и спелая малина.", ["ягодный", "хит"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
@@ -175,7 +182,7 @@ class AriaSeeder:
                 },
             )
             if img:
-                self._attach_seed_image(item, img)
+                self._attach_seed_image(item, img, replace=(img == "menu_pavlova_cheese.jpg"))
             # Синхронизируем наличие по точкам строго по описанию
             item.branch_availabilities.exclude(branch__slug__in=branch_map.keys()).delete()
             for b_slug, (is_avail, price_override, note) in branch_map.items():

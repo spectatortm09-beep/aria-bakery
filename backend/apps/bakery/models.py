@@ -100,6 +100,12 @@ class CakePortfolioItem(SluggedNamedModel):
         verbose_name="Подходящий декор",
     )
     image = models.ImageField("Фото торта", upload_to="bakery/portfolio/", blank=True, null=True)
+    cutaway_image = models.ImageField(
+        "Фото разреза (соответствующее торту)",
+        upload_to="bakery/portfolio/cutaways/",
+        blank=True,
+        null=True,
+    )
     is_featured = models.BooleanField("Показывать в топе", default=False)
 
     class Meta(SluggedNamedModel.Meta):
