@@ -323,12 +323,6 @@
   color: var(--ink-muted);
 }
 
-.hero-chalk-top {
-  position: absolute;
-  top: 2px;
-  right: 0;
-}
-
 /* ================== MARQUEE ================== */
 .marquee {
   overflow: hidden;

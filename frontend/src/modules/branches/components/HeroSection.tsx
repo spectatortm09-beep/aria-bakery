@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight, CakeSlice, Coffee, Star } from "lucide-react";
-import { ChalkTag } from "../../../shared/components/ChalkTag";
 import type { Branch } from "../types";
 
 interface HeroSectionProps {
@@ -15,7 +14,6 @@ interface BranchHeroContent {
   photoUrl: string;
   photoAlt: string;
   photoCaption: string;
-  chalkLabel: string;
   miniPhotoUrl: string;
   miniTitle: string;
   miniSub: string;
@@ -26,11 +24,10 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
   pushkina: {
     ratingLabel: "4.9 · Яндекс.Карты",
     eyebrow: "Пушкина, 68 · кондитерская",
-    lead: "Флагманская кондитерская в тёплом кирпиче: живая витрина пирожных и тартов, честный кофе с 08:00 и выдача заказных тортов по всему КМВ. Без пафоса и приторности.",
+    lead: "Кондитерская с ежедневной витриной свежих десертов, хорошим кофе с 08:00 и выдачей заказных тортов по всему КМВ. Без пафоса и лишней приторности.",
     photoUrl: "/media/seed/hero_bakery.jpg",
     photoAlt: "Интерьер кондитерской АриЯ на Пушкина, 68: витрина с десертами, кирпичная стена и эспрессо-бар",
     photoCaption: "Интерьер · Пушкина, 68 (демо-визуал)",
-    chalkLabel: "Павлова · 220 ₽",
     miniPhotoUrl: "/media/seed/coffee_donuts.jpg",
     miniTitle: "Витрина и кофе",
     miniSub: "Пушкина, 68 · с 08:00",
@@ -43,11 +40,10 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
   kalinina: {
     ratingLabel: "4.2 · Яндекс.Карты",
     eyebrow: "Калинина, 105/1 · кафе и кухня",
-    lead: "Тот же тёплый кирпич, зелёный диван и десерты, но ещё и полноценная кухня: горячая шакшука и блины с утра, Том-Ям, пицца, паста, WOK и уютный зал до 20 мест.",
+    lead: "Уютное кафе со своей кухней: с утра готовим шакшуку и блины, днём — Том-Ям, пиццу, пасту и WOK. Можно спокойно посидеть с кофе или с ноутбуком.",
     photoUrl: "/media/seed/branch_kalinina.jpg",
     photoAlt: "Интерьер кафе АриЯ на Калинина, 105/1: кирпичные стены, зелёный диван и картины",
     photoCaption: "Интерьер · Калинина, 105/1 (демо-визуал)",
-    chalkLabel: "Шакшука · 390 ₽",
     miniPhotoUrl: "/media/seed/shakshuka.jpg",
     miniTitle: "Завтраки и кухня",
     miniSub: "Калинина, 105/1 · до 20 мест",
@@ -151,18 +147,6 @@ export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
               <span className="hero-demo-note">{content.photoCaption}</span>
             </div>
           </div>
-
-          <motion.div
-            key={`chalk-${activeBranchSlug}`}
-            className="hero-chalk-top"
-            initial={{ opacity: 0, scale: 0.88, rotate: 5 }}
-            animate={{ opacity: 1, scale: 1, rotate: 2.5 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ChalkTag variant="tilt-right" compact>
-              {content.chalkLabel}
-            </ChalkTag>
-          </motion.div>
 
           <AnimatePresence mode="wait">
             <motion.div
