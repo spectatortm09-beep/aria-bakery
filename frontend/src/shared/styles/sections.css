@@ -1285,7 +1285,6 @@
 }
 
 .menu-item-card:hover {
-  transform: translateY(-4px);
   border-color: var(--border-strong);
 }
 

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Clock, MapPin, Phone, Send, Star, Users } from "lucide-react";
 import { Formatters } from "../../../core/Formatters";
 import { RevealBlock } from "../../../shared/components/RevealBlock";
@@ -39,10 +38,8 @@ export function BranchesSection({
             const isCafe = branch.format_type === "full_cafe";
             return (
               <RevealBlock key={branch.slug} delay={idx * 0.12}>
-                <motion.article
+                <article
                   className={`branch-card ${isSelected ? "is-selected" : ""}`}
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="branch-media">
                     {branch.image_url && (
@@ -129,7 +126,7 @@ export function BranchesSection({
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </RevealBlock>
             );
           })}
