@@ -55,7 +55,7 @@ class AriaSeeder:
                 "seats_count": 12,
                 "average_check": 420,
                 "rating": Decimal("4.9"),
-                "yandex_maps_url": "https://yandex.ru/maps/org/ariya/231482888674/",
+                "yandex_maps_url": "https://yandex.ru/maps/org/ariya/211930581448/?ll=43.471579%2C44.151232&z=16",
                 "twogis_url": "https://2gis.ru/georgievsk/firm/70000001061144327",
                 "telegram_url": "https://t.me/ms_AriyA",
                 "instagram_handle": "@ms_ariya",
@@ -87,9 +87,9 @@ class AriaSeeder:
                 ],
                 "seats_count": 20,
                 "average_check": 600,
-                "rating": Decimal("4.9"),
-                "yandex_maps_url": "https://yandex.ru/maps/org/ariya/211930581448/?ll=43.471579%2C44.151232&z=16",
-                "twogis_url": "https://2gis.ru/georgievsk/firm/70000001061144327",
+                "rating": Decimal("4.2"),
+                "yandex_maps_url": "https://yandex.ru/maps/org/ariya/231482888674/",
+                "twogis_url": "https://2gis.ru/georgievsk/search/%D0%90%D1%80%D0%B8%D1%8F%20%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B0%20105%2F1",
                 "telegram_url": "https://t.me/ms_AriyA",
                 "instagram_handle": "@ms_ariya",
                 "latitude": 44.1512,
@@ -276,8 +276,9 @@ class AriaSeeder:
             ("wedding-dusty-rose", "Свадебный с пыльной розой", CakePortfolioItem.Occasion.WEDDING, "Два яруса текстурного крем-чиза, садовые розы и эвкалипт. Берём заказы с доставкой по КМВ.", Decimal("5.0"), 12900, "#F6F1E9", "none", "", "tiered", "pistachio-raspberry", ["flowers", "gold-leaf"], "cake_wedding.jpg", True, 3),
             ("coquette-ribbons", "Бенто-ленточки", CakePortfolioItem.Occasion.BIRTHDAY, "Лаконичный светлый крем, бусины и тонкие бордовые банты. Идеально на камерный праздник.", Decimal("1.0"), 2700, "#F8F3EC", "none", "Happy day", "bento", "vanilla-berry", ["ribbons", "inscription"], "cake_ribbon.jpg", True, 4),
             ("nutty-open-meringue", "Открытый ореховый", CakePortfolioItem.Occasion.FUN, "Никакой мастики — только хруст ореховой меренги, шапки маскарпоне и горсть жареного фундука.", Decimal("2.0"), 4500, "#EFE5D6", "chocolate", "", "round", "meringue-nut", ["berries"], "cake_nutty.jpg", True, 5),
-            ("jubilee-berry-sheet", "Большой юбилейный с ягодами", CakePortfolioItem.Occasion.JUBILEE, "Прямоугольный формат для большой семьи и коллег: удобно нарезать на 25–30 ровных порций.", Decimal("4.0"), 8600, "#F5F2EC", "berry", "С юбилеем!", "rectangular", "pistachio-raspberry", ["berries", "inscription"], "cake_berry.jpg", False, 6),
         ]
+        active_slugs = [row[0] for row in portfolio_data]
+        CakePortfolioItem.objects.exclude(slug__in=active_slugs).delete()
         for slug, name, occ, desc, weight, approx, color, drip, inscr, shape_k, fill_k, dec_keys, img, feat, order in portfolio_data:
             obj, _ = CakePortfolioItem.objects.update_or_create(
                 slug=slug,

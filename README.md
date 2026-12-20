@@ -13,7 +13,7 @@
   - `apps/orders` — приём заявок (включая загрузку фото-референса) и удобная карточка в Django Admin.
 - **`frontend/`** — React + TypeScript + Vite + Framer Motion:
   - `src/core/` — `ApiClient`, `BaseService`, `Formatters`, `StorageAdapter`.
-  - `src/modules/` — `branches`, `menu`, `gallery`, `cake-builder` (2.5D-визуализатор `CakeVisualizer25D`, `CakePriceCalculator`, `CakeDraftStore`), `reviews`.
+  - `src/modules/` — `branches`, `menu`, `gallery` (каталог тортов с фото-переключением «Целый торт ↔ В разрезе»), `cake-builder` (упрощённая заявка на торт с `CakePriceCalculator`, `CakeDraftStore` и полем для особенной идеи/референса), `reviews`.
   - `src/shared/` — дизайн-система (тёплая бумага, красный кирпич, глубокая хвоя, меловые ценники), общие компоненты и анимации.
 
 ## Быстрый запуск локально

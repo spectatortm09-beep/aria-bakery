@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "#branches", label: "Точки" },
   { href: "#menu", label: "Меню" },
   { href: "#gallery", label: "Торты" },
-  { href: "#builder", label: "Конструктор" },
+  { href: "#order", label: "Заказ торта" },
   { href: "#reviews", label: "Отзывы" },
 ];
 
@@ -78,8 +78,8 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
             </div>
           )}
 
-          <a href="#builder" className="btn btn-brick btn-sm header-cta">
-            Собрать торт
+          <a href="#order" className="btn btn-brick btn-sm header-cta">
+            Заказать торт
           </a>
 
           <button
@@ -112,11 +112,11 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
               </a>
             ))}
             <a
-              href="#builder"
+              href="#order"
               className="btn btn-brick"
               onClick={() => setMobileOpen(false)}
             >
-              Собрать торт на заказ
+              Заказать торт
             </a>
           </div>
         </motion.div>

@@ -3,19 +3,16 @@ import { StorageAdapter } from "../../../core/StorageAdapter";
 import type { BuilderConfig, CakeDraft, CakePortfolioItem } from "../types";
 
 /**
- * Управляет состоянием и сохранением черновика конструктора торта.
+ * Управляет состоянием и сохранением черновика заявки на торт.
  */
 export class CakeDraftStore {
-  private readonly storage = new StorageAdapter<Partial<CakeDraft>>("aria_cake_draft_v1");
+  private readonly storage = new StorageAdapter<Partial<CakeDraft>>("aria_cake_draft_v2");
 
   public createInitialDraft(config: BuilderConfig, activeBranchSlug: string): CakeDraft {
     const saved = this.storage.load();
     const defaultShape = config.shapes.find((s) => s.slug === "round") ?? config.shapes[0];
     const defaultFilling =
-      config.fillings.find((f) => f.is_popular) ?? config.fillings[0];
-    const defaultDecor = config.decor_options
-      .filter((d) => d.is_default)
-      .map((d) => d.slug);
+      config.fillings.find((f) => f.image_url) ?? config.fillings[0];
 
     const base: CakeDraft = {
       shapeSlug: defaultShape?.slug ?? "round",
@@ -24,8 +21,8 @@ export class CakeDraftStore {
       guestsCount: 10,
       creamColor: "#F5EFE6",
       dripStyle: "none",
-      decorSlugs: defaultDecor,
-      inscriptionText: "С праздником!",
+      decorSlugs: [],
+      inscriptionText: "",
       referenceCakeSlug: null,
       referenceCakeName: null,
       fulfillmentType: "pickup",
@@ -68,13 +65,10 @@ export class CakeDraftStore {
       fillingSlug: item.filling_slug || current.fillingSlug,
       weightKg: clampedWeight,
       guestsCount: targetShape ? Math.round(clampedWeight * targetShape.servings_per_kg) : current.guestsCount,
-      creamColor: item.default_cream_color || current.creamColor,
-      dripStyle: item.default_drip_style || "none",
-      decorSlugs:
-        item.suggested_decor_slugs.length > 0
-          ? [...item.suggested_decor_slugs]
-          : current.decorSlugs,
-      inscriptionText: item.default_inscription || current.inscriptionText,
+      creamColor: "#F5EFE6",
+      dripStyle: "none",
+      decorSlugs: [],
+      inscriptionText: "",
       referenceCakeSlug: item.slug,
       referenceCakeName: item.name,
     };

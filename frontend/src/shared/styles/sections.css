@@ -1091,7 +1091,242 @@
   margin-bottom: 16px;
 }
 
-/* ================== CAKE BUILDER & 2.5D VISUALIZER ================== */
+/* ================== PHOTO VIEWER & SIMPLE CAKE ORDER ================== */
+.photo-viewer-card {
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.photo-viewer-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lightbox-photo-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  background: var(--bg-paper-deep);
+}
+
+.lightbox-mode-toggle {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 4;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 26, 24, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-mode-toggle.inline {
+  position: static;
+  background: var(--bg-paper-deep);
+  border: 1px solid var(--border-warm);
+  backdrop-filter: none;
+}
+
+.photo-mode-btn {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(247, 240, 229, 0.84);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lightbox-mode-toggle.inline .photo-mode-btn {
+  color: var(--ink-secondary);
+}
+
+.photo-mode-btn.is-active {
+  background: var(--accent-forest);
+  color: var(--ink-on-dark);
+}
+
+.lightbox-mode-toggle.inline .photo-mode-btn.is-active {
+  background: var(--accent-forest);
+  color: var(--ink-on-dark);
+}
+
+.photo-viewer-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3.8;
+  background: var(--bg-paper-deep);
+}
+
+.photo-viewer-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-viewer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-viewer-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 26, 24, 0.76);
+  color: var(--ink-on-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.photo-missing-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 280px;
+  padding: 32px;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.photo-missing-box strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--ink-primary);
+}
+
+.photo-missing-box span {
+  max-width: 34ch;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.telegram-custom-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(247, 240, 229, 0.14);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent-brass);
+}
+
+.telegram-custom-link:hover {
+  color: #f3c474;
+}
+
+.order-simple-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cake-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cake-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1.5px solid var(--border-warm);
+  border-radius: 14px;
+  background: var(--bg-paper);
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cake-pick-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.cake-pick-btn.is-selected {
+  background: var(--accent-forest-soft);
+  border-color: var(--accent-forest);
+}
+
+.cake-pick-btn.custom {
+  justify-content: center;
+  min-height: 92px;
+  color: var(--accent-brick);
+}
+
+.cake-pick-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.single-slider-box {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+}
+
+.filling-thumb-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 25, 20, 0.14);
+}
+
+.filling-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filling-thumb-wrap .filling-swatches {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.order-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-warm);
+}
+
+@media (max-width: 720px) {
+  .cake-pick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .reference-banner {
   display: inline-flex;
   align-items: center;

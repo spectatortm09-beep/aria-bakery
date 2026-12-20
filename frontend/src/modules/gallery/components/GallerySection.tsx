@@ -1,18 +1,19 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Camera, Sparkles, X } from "lucide-react";
 import { Formatters } from "../../../core/Formatters";
 import { ChalkTag } from "../../../shared/components/ChalkTag";
 import { RevealBlock } from "../../../shared/components/RevealBlock";
-import type { CakePortfolioItem } from "../../cake-builder/types";
+import type { CakeFilling, CakePortfolioItem } from "../../cake-builder/types";
 
 interface GallerySectionProps {
   items: CakePortfolioItem[];
-  onUseAsReference: (item: CakePortfolioItem) => void;
+  fillings: CakeFilling[];
+  onOrderCake: (item: CakePortfolioItem) => void;
 }
 
 const OCCASION_FILTERS = [
-  { key: "all", label: "Все работы" },
+  { key: "all", label: "Все торты" },
   { key: "birthday", label: "День рождения" },
   { key: "jubilee", label: "Юбилеи" },
   { key: "wedding", label: "Свадьба" },
@@ -20,16 +21,28 @@ const OCCASION_FILTERS = [
 ];
 
 /**
- * Галерея тортов на заказ с фильтрацией по поводу, лайтбоксом и кнопкой «Хочу похожий».
+ * Каталог тортов с фильтрацией по поводу и честным фото-просмотром:
+ * переключение «Целый торт» / «В разрезе» без искусственных 2D-рисунков.
  */
-export function GallerySection({ items, onUseAsReference }: GallerySectionProps) {
+export function GallerySection({ items, fillings, onOrderCake }: GallerySectionProps) {
   const [occasion, setOccasion] = useState("all");
   const [lightboxItem, setLightboxItem] = useState<CakePortfolioItem | null>(null);
+  const [lightboxMode, setLightboxMode] = useState<"whole" | "slice">("whole");
 
   const filtered = useMemo(
     () => (occasion === "all" ? items : items.filter((item) => item.occasion === occasion)),
     [items, occasion],
   );
+
+  const lightboxFilling = useMemo(() => {
+    if (!lightboxItem) return undefined;
+    return fillings.find((f) => f.slug === lightboxItem.filling_slug);
+  }, [lightboxItem, fillings]);
+
+  const openLightbox = (item: CakePortfolioItem) => {
+    setLightboxItem(item);
+    setLightboxMode("whole");
+  };
 
   return (
     <section id="gallery" className="section-band">
@@ -41,8 +54,9 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
               Торты под <em>любой повод</em> — от бенто до свадьбы
             </h2>
             <p className="section-lead">
-              Нажми «Хочу похожий» на любой работе — мы сразу перенесём формат,
-              начинку, палитру и декор прямо в конструктор ниже.
+              Выбирай готовый вариант из нашего каталога — открой карточку, чтобы глянуть
+              целый торт и разрез. Если нужен особенный дизайн, просто прикрепи фото в заявке
+              или напиши в Telegram.
             </p>
           </RevealBlock>
 
@@ -76,8 +90,8 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
                   className="gallery-media"
                   role="button"
                   tabIndex={0}
-                  onClick={() => setLightboxItem(item)}
-                  onKeyDown={(e) => e.key === "Enter" && setLightboxItem(item)}
+                  onClick={() => openLightbox(item)}
+                  onKeyDown={(e) => e.key === "Enter" && openLightbox(item)}
                 >
                   {item.image_url && (
                     <img src={item.image_url} alt={item.name} className="gallery-img" />
@@ -100,10 +114,10 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
                   <button
                     type="button"
                     className="btn btn-primary btn-sm gallery-btn"
-                    onClick={() => onUseAsReference(item)}
+                    onClick={() => onOrderCake(item)}
                   >
                     <Sparkles size={15} />
-                    Хочу похожий
+                    Заказать такой
                     <ArrowUpRight size={15} />
                   </button>
                 </div>
@@ -113,7 +127,7 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
         </motion.div>
       </div>
 
-      {/* Лайтбокс для крупного просмотра работы */}
+      {/* Лайтбокс: только реальные фото — переключение «Целый торт» / «В разрезе» */}
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
@@ -143,13 +157,50 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
                 <X size={20} />
               </button>
 
-              {lightboxItem.image_url && (
-                <img
-                  src={lightboxItem.image_url}
-                  alt={lightboxItem.name}
-                  className="lightbox-img"
-                />
-              )}
+              <div className="lightbox-photo-col">
+                <div className="lightbox-mode-toggle">
+                  <button
+                    type="button"
+                    className={`photo-mode-btn ${lightboxMode === "whole" ? "is-active" : ""}`}
+                    onClick={() => setLightboxMode("whole")}
+                  >
+                    Целый торт
+                  </button>
+                  <button
+                    type="button"
+                    className={`photo-mode-btn ${lightboxMode === "slice" ? "is-active" : ""}`}
+                    onClick={() => setLightboxMode("slice")}
+                  >
+                    В разрезе
+                  </button>
+                </div>
+
+                {lightboxMode === "whole" ? (
+                  lightboxItem.image_url && (
+                    <img
+                      src={lightboxItem.image_url}
+                      alt={lightboxItem.name}
+                      className="lightbox-img"
+                    />
+                  )
+                ) : lightboxFilling?.image_url ? (
+                  <img
+                    src={lightboxFilling.image_url}
+                    alt={`Разрез начинки ${lightboxFilling.name}`}
+                    className="lightbox-img"
+                  />
+                ) : (
+                  <div className="photo-missing-box">
+                    <Camera size={28} />
+                    <strong>Фото разреза скоро добавим</strong>
+                    <span>
+                      Для начинки «{lightboxFilling?.name ?? lightboxItem.filling_name}» пока
+                      нет отдельного снимка разреза. Можно уточнить детали у кондитера в Telegram.
+                    </span>
+                  </div>
+                )}
+              </div>
+
               <div className="lightbox-info">
                 <span className="eyebrow">{lightboxItem.occasion_label}</span>
                 <h3>{lightboxItem.name}</h3>
@@ -172,12 +223,12 @@ export function GallerySection({ items, onUseAsReference }: GallerySectionProps)
                   type="button"
                   className="btn btn-brick"
                   onClick={() => {
-                    onUseAsReference(lightboxItem);
+                    onOrderCake(lightboxItem);
                     setLightboxItem(null);
                   }}
                 >
                   <Sparkles size={17} />
-                  Открыть в конструкторе
+                  Перейти к заказу
                 </button>
               </div>
             </motion.div>
