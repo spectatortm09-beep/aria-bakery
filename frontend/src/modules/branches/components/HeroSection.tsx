@@ -1,66 +1,108 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight, CakeSlice, Coffee, Star } from "lucide-react";
 import { ChalkTag } from "../../../shared/components/ChalkTag";
+import type { Branch } from "../types";
+
+interface HeroSectionProps {
+  branches: Branch[];
+  activeBranchSlug: string;
+}
+
+interface BranchHeroContent {
+  ratingLabel: string;
+  eyebrow: string;
+  lead: string;
+  photoUrl: string;
+  photoAlt: string;
+  photoCaption: string;
+  chalkLabel: string;
+  miniPhotoUrl: string;
+  miniTitle: string;
+  miniSub: string;
+  facts: { value: string; label: string }[];
+}
+
+const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
+  pushkina: {
+    ratingLabel: "4.9 на Пушкина · Яндекс.Карты",
+    eyebrow: "ул. Пушкина, 68 · мастерская сладостей",
+    lead: "Флагманская кондитерская в тёплом кирпиче: живая витрина пирожных и тартов, честный кофе с 08:00 и выдача заказных тортов по всему КМВ. Без пафоса и приторности.",
+    photoUrl: "/media/seed/hero_bakery.jpg",
+    photoAlt: "Интерьер кондитерской АриЯ на Пушкина, 68: витрина с десертами, кирпичная стена и эспрессо-бар",
+    photoCaption: "Интерьер · Пушкина, 68 (демо-визуал)",
+    chalkLabel: "Павлова · 220 ₽",
+    miniPhotoUrl: "/media/seed/coffee_donuts.jpg",
+    miniTitle: "Витрина и кофе",
+    miniSub: "Пушкина, 68 · с 08:00",
+    facts: [
+      { value: "Витрина", label: "свежие десерты каждый день" },
+      { value: "с 08:00", label: "зерновой кофе навынос" },
+      { value: "по КМВ", label: "торты на заказ и доставка" },
+    ],
+  },
+  kalinina: {
+    ratingLabel: "4.2 на Калинина · Яндекс.Карты",
+    eyebrow: "ул. Калинина, 105/1 · кафе и кухня",
+    lead: "Тот же тёплый кирпич, зелёный диван и десерты, но ещё и полноценная кухня: горячая шакшука и блины с утра, Том-Ям, пицца, паста, WOK и уютный зал до 20 мест.",
+    photoUrl: "/media/seed/branch_kalinina.jpg",
+    photoAlt: "Интерьер кафе АриЯ на Калинина, 105/1: кирпичные стены, зелёный диван и картины",
+    photoCaption: "Интерьер · Калинина, 105/1 (демо-визуал)",
+    chalkLabel: "Шакшука · 390 ₽",
+    miniPhotoUrl: "/media/seed/shakshuka.jpg",
+    miniTitle: "Завтраки и кухня",
+    miniSub: "Калинина, 105/1 · до 20 мест",
+    facts: [
+      { value: "Кухня", label: "завтраки, Том-Ям, WOK, пицца" },
+      { value: "до 20 мест", label: "уютно зайти с ноутбуком" },
+      { value: "с 08:00", label: "кофе, выпечка и десерты" },
+    ],
+  },
+};
 
 /**
- * Первый экран в редакционной подаче: асимметрия, живое фото витрины с параллаксом
- * и меловые ценники вместо шаблонных пастельных градиентов.
+ * Первый экран: компактно помещается в ноутбучный экран без обрезки снизу
+ * и синхронно меняет фото интерьера и описание при переключении Пушкина ↔ Калинина.
  */
-export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
+  const activeBranch = branches.find((b) => b.slug === activeBranchSlug);
+  const content = BRANCH_HERO_MAP[activeBranchSlug] ?? BRANCH_HERO_MAP.pushkina;
 
-  // Лёгкий параллакс на скролле без тяжёлых обработчиков и лагов
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  // Если в Django загружена реальная фотка точки, приоритет за ней
+  const resolvedPhotoUrl =
+    activeBranchSlug === "kalinina"
+      ? activeBranch?.image_url || content.photoUrl
+      : content.photoUrl;
 
   return (
-    <section id="top" ref={sectionRef} className="hero-section">
+    <section id="top" className="hero-section">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-meta-row"
-          >
-            <span className="eyebrow">Георгиевск · 2 точки · заказы по КМВ</span>
+          <div className="hero-meta-row">
+            <span className="eyebrow">{content.eyebrow}</span>
             <span className="hero-rating-chip">
-              <Star size={14} fill="currentColor" />
-              4.9 на Пушкина · Яндекс.Карты
+              <Star size={13} fill="currentColor" />
+              {content.ratingLabel}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            className="hero-title"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <h1 className="hero-title">
             Живые десерты, <em>честный кофе</em> и торты, за которые не стыдно
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            className="hero-lead"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Не пафосная «симфония вкуса», а любимое кирпичное место своих:
-            свежая витрина и кофе на Пушкина, горячие завтраки и кухня на Калинина
-            плюс заказные торты на любой повод по всему КМВ.
-          </motion.p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`lead-${activeBranchSlug}`}
+              className="hero-lead"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {content.lead}
+            </motion.p>
+          </AnimatePresence>
 
-          <motion.div
-            className="hero-cta-row"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-cta-row">
             <a href="#gallery" className="btn btn-primary">
               <CakeSlice size={18} />
               Смотреть торты
@@ -70,83 +112,78 @@ export function HeroSection() {
               Меню по точкам
               <ArrowDownRight size={16} />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="hero-facts"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-          >
-            <div>
-              <strong>2 формата</strong>
-              <span>витрина и полное кафе</span>
-            </div>
-            <div>
-              <strong>с 08:00</strong>
-              <span>утренний кофе и шакшука</span>
-            </div>
-            <div>
-              <strong>по КМВ</strong>
-              <span>торты на заказ и доставка</span>
-            </div>
-          </motion.div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`facts-${activeBranchSlug}`}
+              className="hero-facts"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              {content.facts.map((fact) => (
+                <div key={fact.label}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="hero-visual">
-          <motion.div
-            className="hero-main-frame"
-            initial={{ opacity: 0, scale: 0.96, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <motion.img
-              src="/media/seed/hero_bakery.jpg"
-              alt="Витрина кондитерской АриЯ: кирпичная стена, тёплое дерево, десерты и эспрессо-бар"
-              style={{ y: imageY }}
-              className="hero-photo"
-            />
+          <div className="hero-main-frame">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`img-${activeBranchSlug}`}
+                src={resolvedPhotoUrl}
+                alt={content.photoAlt}
+                className="hero-photo"
+                initial={{ opacity: 0.35, scale: 1.03 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.35, scale: 0.99 }}
+                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </AnimatePresence>
             <div className="hero-frame-caption">
-              <span className="hero-demo-note">демо-визуал под стиль зала</span>
+              <span className="hero-demo-note">{content.photoCaption}</span>
             </div>
-          </motion.div>
-
-          {/* Плавающая карточка-вставка с кофе и пончиками */}
-          <motion.div
-            className="hero-floating-card"
-            style={{ y: badgeY }}
-            initial={{ opacity: 0, x: -24, rotate: -3 }}
-            animate={{ opacity: 1, x: 0, rotate: -2 }}
-            transition={{ duration: 0.78, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <img
-              src="/media/seed/coffee_donuts.jpg"
-              alt="Латте и глазированные пончики"
-              className="hero-mini-photo"
-            />
-            <div className="hero-mini-meta">
-              <span className="hero-mini-title">Кофе + пончик</span>
-              <span className="hero-mini-sub">каждый день на витрине</span>
-            </div>
-          </motion.div>
+          </div>
 
           <motion.div
+            key={`chalk-${activeBranchSlug}`}
             className="hero-chalk-top"
-            initial={{ opacity: 0, scale: 0.8, rotate: 6 }}
-            animate={{ opacity: 1, scale: 1, rotate: 3 }}
-            transition={{ duration: 0.55, delay: 0.45, type: "spring", stiffness: 260 }}
+            initial={{ opacity: 0, scale: 0.88, rotate: 5 }}
+            animate={{ opacity: 1, scale: 1, rotate: 2.5 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ChalkTag variant="tilt-right">Павлова · 220 ₽</ChalkTag>
+            <ChalkTag variant="tilt-right" compact>
+              {content.chalkLabel}
+            </ChalkTag>
           </motion.div>
 
-          <motion.div
-            className="hero-chalk-bottom"
-            initial={{ opacity: 0, scale: 0.8, rotate: -6 }}
-            animate={{ opacity: 1, scale: 1, rotate: -2 }}
-            transition={{ duration: 0.55, delay: 0.54, type: "spring", stiffness: 260 }}
-          >
-            <ChalkTag variant="muted">Заварное · 150 ₽</ChalkTag>
-          </motion.div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`mini-${activeBranchSlug}`}
+              className="hero-floating-card"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.28 }}
+            >
+              <img
+                src={content.miniPhotoUrl}
+                alt={content.miniTitle}
+                className="hero-mini-photo"
+              />
+              <div className="hero-mini-meta">
+                <span className="hero-mini-title">{content.miniTitle}</span>
+                <span className="hero-mini-sub">{content.miniSub}</span>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

@@ -126,7 +126,10 @@ export function App() {
         />
 
         <main>
-          <HeroSection />
+          <HeroSection
+            branches={branches}
+            activeBranchSlug={activeBranchSlug}
+          />
           <MarqueeTicker />
 
           {loadError ? (
