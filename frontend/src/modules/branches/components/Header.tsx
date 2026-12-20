@@ -49,6 +49,13 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
         <div className="header-actions">
           {branches.length > 0 && (
             <div className="header-branch-toggle" role="tablist" aria-label="Выбор точки">
+              <span
+                className="header-branch-pill"
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${Math.max(0, branches.findIndex((b) => b.slug === activeBranchSlug)) * 100}%)`,
+                }}
+              />
               {branches.map((branch) => {
                 const active = branch.slug === activeBranchSlug;
                 return (
@@ -60,13 +67,6 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
                     className={`header-branch-btn ${active ? "is-active" : ""}`}
                     onClick={() => onSelectBranch(branch.slug)}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="header-branch-pill"
-                        className="header-branch-pill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      />
-                    )}
                     <span className="header-branch-text">
                       <MapPin size={12} />
                       {branch.slug === "pushkina" ? "Пушкина" : "Калинина"}

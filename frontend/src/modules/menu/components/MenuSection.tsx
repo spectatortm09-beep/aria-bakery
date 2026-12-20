@@ -85,8 +85,15 @@ export function MenuSection({
             </p>
           </RevealBlock>
 
-          {/* Крупный переключатель филиала с плавным общим индикатором */}
+          {/* Крупный переключатель филиала: плавный горизонтальный слайдер без прыжков по Y */}
           <div className="branch-switcher" role="tablist" aria-label="Точка меню">
+            <span
+              className="branch-switch-bg"
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${Math.max(0, branches.findIndex((b) => b.slug === activeBranchSlug)) * 100}%)`,
+              }}
+            />
             {branches.map((branch) => {
               const active = branch.slug === activeBranchSlug;
               return (
@@ -98,13 +105,6 @@ export function MenuSection({
                   className={`branch-switch-btn ${active ? "is-active" : ""}`}
                   onClick={() => onSelectBranch(branch.slug)}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="menu-branch-indicator"
-                      className="branch-switch-bg"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
                   <span className="branch-switch-label">
                     <MapPin size={15} />
                     <strong>{branch.short_label}</strong>
