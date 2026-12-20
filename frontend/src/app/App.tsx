@@ -44,18 +44,24 @@ export function App() {
   const [isMenuLoading, setIsMenuLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Ждём загрузку шрифтов (но не дольше 1.8 с, чтобы сайт не завис при медленной сети)
+  // Ждём явную загрузку локальных кириллических шрифтов (без скачков FOUT)
   useEffect(() => {
     let active = true;
     const minTimer = window.setTimeout(() => {
       if (active) setMinDelayDone(true);
-    }, 320);
+    }, 260);
     const safetyTimer = window.setTimeout(() => {
       if (active) setFontsReady(true);
-    }, 1800);
+    }, 1500);
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('700 48px "Cormorant Garamond"', "АриЯ"),
+        document.fonts.load('600 32px "Cormorant Garamond"', "Живые десерты"),
+        document.fonts.load('600 16px "Manrope"', "Пушкина Калинина"),
+        document.fonts.load('700 20px "Caveat"', "250 ₽"),
+        document.fonts.ready,
+      ]).then(() => {
         if (active) setFontsReady(true);
       });
     } else {
@@ -148,7 +154,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <SitePreloader visible={showPreloader} />
+      <SitePreloader visible={showPreloader} ready={fontsReady} />
       <div className="app-shell">
         <Header
           branches={branches}
