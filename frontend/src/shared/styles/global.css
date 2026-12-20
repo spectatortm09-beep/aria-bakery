@@ -1,0 +1,206 @@
+/* Базовый сброс и фирменная фактура тёплой бумаги */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(rgba(156, 61, 40, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(33, 64, 50, 0.03) 1px, transparent 0);
+  background-size: 38px 38px, 56px 56px;
+  background-position: 0 0, 18px 22px;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(var(--container-max), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brick);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.section-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent-brick);
+}
+
+.section-lead {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  font-size: 1.03rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Фирменные кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-craft), background-color 0.25s var(--ease-craft),
+    color 0.25s var(--ease-craft), border-color 0.25s var(--ease-craft), box-shadow 0.25s var(--ease-craft);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent-forest);
+  color: var(--ink-on-dark);
+  box-shadow: 0 10px 24px rgba(33, 64, 50, 0.24);
+}
+
+.btn-primary:hover {
+  background: var(--accent-forest-hover);
+  transform: translateY(-2px);
+}
+
+.btn-brick {
+  background: var(--accent-brick);
+  color: var(--ink-on-dark);
+  box-shadow: 0 10px 24px rgba(156, 61, 40, 0.24);
+}
+
+.btn-brick:hover {
+  background: var(--accent-brick-deep);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: rgba(252, 248, 242, 0.72);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-card);
+  border-color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 9px 18px;
+  font-size: 0.85rem;
+}
+
+/* Меловая бирка как на реальной витрине «Арии» */
+.chalk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 4px;
+  background: var(--bg-chalk);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(247, 240, 229, 0.2);
+  border-radius: 6px;
+  font-family: var(--font-chalk);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-chalk);
+  transform: rotate(-1.6deg);
+}
+
+.chalk-tag.tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.chalk-tag.compact {
+  padding: 4px 10px 3px;
+  font-size: 1.05rem;
+}
+
+.chalk-tag.muted {
+  background: var(--accent-forest);
+  transform: rotate(-0.8deg);
+}
+
+/* Мягкий кастомный скролл */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-paper-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-brick);
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+}
