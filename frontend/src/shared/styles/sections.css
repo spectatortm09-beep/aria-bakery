@@ -521,11 +521,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 20px;
+  margin-top: auto;
   padding-top: 16px;
   border-top: 1px dashed var(--border-warm);
   font-size: 0.86rem;
   color: var(--ink-secondary);
+}
+
+.branch-features {
+  margin-bottom: 20px;
 }
 
 .branch-meta-row span {
@@ -560,8 +564,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  margin-top: auto;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 4px;
 }
 
 .branch-external-links a {
