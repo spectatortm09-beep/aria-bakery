@@ -169,9 +169,15 @@
 
 .hero-meta-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.hero-meta-row .eyebrow,
+.hero-rating-chip {
+  white-space: nowrap;
 }
 
 .hero-rating-chip {
@@ -204,6 +210,7 @@
 .hero-lead {
   margin: 16px 0 0;
   max-width: 52ch;
+  min-height: 4.7em;
   font-size: 0.98rem;
   line-height: 1.56;
   color: var(--ink-secondary);
@@ -2677,6 +2684,12 @@
   .form-grid-2,
   .lightbox-card {
     grid-template-columns: 1fr;
+  }
+  .hero-meta-row {
+    flex-wrap: wrap;
+  }
+  .hero-lead {
+    min-height: 0;
   }
   .hero-visual {
     padding: 12px 0 36px;
