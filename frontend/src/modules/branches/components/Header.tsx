@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Menu, X } from "lucide-react";
+import { AriaBirdMark } from "../../../shared/components/AriaBirdMark";
 import type { Branch } from "../types";
 
 interface HeaderProps {
@@ -45,8 +46,10 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
             }
           }}
         >
-          <span className="brand-word">АриЯ</span>
-          <span className="brand-sub">мастерская сладостей · георгиевск</span>
+          <span className="brand-badge">
+            <AriaBirdMark size={28} />
+          </span>
+          <span className="brand-sub-only">мастерская сладостей · георгиевск</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Основная навигация">
