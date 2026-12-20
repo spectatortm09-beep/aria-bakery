@@ -32,9 +32,9 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
     miniTitle: "Витрина и кофе",
     miniSub: "Пушкина, 68 · с 08:00",
     facts: [
-      { value: "Витрина", label: "свежие десерты каждый день" },
-      { value: "с 08:00", label: "зерновой кофе навынос" },
-      { value: "по КМВ", label: "торты на заказ и доставка" },
+      { value: "Кухня", label: "десерты, выпечка, пончики, кофе" },
+      { value: "08:00–21:00", label: "работаем каждый день" },
+      { value: "по КМВ", label: "доставка и самовывоз" },
     ],
   },
   kalinina: {
@@ -49,8 +49,8 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
     miniSub: "Калинина, 105/1 · до 20 мест",
     facts: [
       { value: "Кухня", label: "завтраки, Том-Ям, WOK, пицца" },
-      { value: "до 20 мест", label: "уютно зайти с ноутбуком" },
-      { value: "с 08:00", label: "кофе, выпечка и десерты" },
+      { value: "08:00–20:30", label: "работаем каждый день" },
+      { value: "по КМВ", label: "доставка и самовывоз" },
     ],
   },
 };
@@ -110,23 +110,14 @@ export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
             </a>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`facts-${activeBranchSlug}`}
-              className="hero-facts"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              {content.facts.map((fact) => (
-                <div key={fact.label}>
-                  <strong>{fact.value}</strong>
-                  <span>{fact.label}</span>
-                </div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+          <div className="hero-facts">
+            {content.facts.map((fact) => (
+              <div key={fact.value}>
+                <strong>{fact.value}</strong>
+                <span>{fact.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="hero-visual">
