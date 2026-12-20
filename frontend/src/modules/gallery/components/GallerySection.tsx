@@ -190,16 +190,18 @@ export function GallerySection({
           </div>
         </div>
 
-        <motion.div layout className="gallery-grid">
-          <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={occasion}
+            className="gallery-grid"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
             {filtered.map((item) => (
-              <motion.article
+              <article
                 key={item.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.94, y: 18 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="gallery-card"
               >
                 <div
@@ -237,10 +239,10 @@ export function GallerySection({
                     <ArrowUpRight size={15} />
                   </button>
                 </div>
-              </motion.article>
+              </article>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
 
         {/* Компактный блок для нестандартной идеи */}
         <RevealBlock delay={0.1}>

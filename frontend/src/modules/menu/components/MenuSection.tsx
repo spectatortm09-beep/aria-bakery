@@ -230,16 +230,18 @@ export function MenuSection({
             </button>
           </div>
         ) : (
-          <motion.div layout className="menu-items-grid">
-            <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeBranchSlug}-${effectiveCategory}-${onlyHits}`}
+              className="menu-items-grid"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
               {filteredItems.map((item) => (
-                <motion.article
+                <article
                   key={`${activeBranchSlug}-${item.id}`}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className={`menu-item-card has-photo-layout ${!item.is_available_here ? "is-stopped" : ""}`}
                 >
                   <div className="menu-card-media">
@@ -293,10 +295,10 @@ export function MenuSection({
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               ))}
-            </AnimatePresence>
-          </motion.div>
+            </motion.div>
+          </AnimatePresence>
         )}
 
         <p className="menu-footnote">
