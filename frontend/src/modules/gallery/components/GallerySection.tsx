@@ -16,7 +16,6 @@ import { Formatters } from "../../../core/Formatters";
 import { ChalkTag } from "../../../shared/components/ChalkTag";
 import { RevealBlock } from "../../../shared/components/RevealBlock";
 import type { Branch } from "../../branches/types";
-import { cakePriceCalculator } from "../../cake-builder/domain/CakePriceCalculator";
 import { orderApiService } from "../../cake-builder/OrderApiService";
 import type {
   BuilderConfig,
@@ -50,8 +49,8 @@ const FULFILLMENT_OPTIONS: { value: FulfillmentType; label: string }[] = [
 ];
 
 /**
- * Единый каталог и оформление заказа тортов без дублирующих секций:
- * карточка открывает окно с фото («Целый торт ↔ В разрезе»), параметрами и формой заявки.
+ * Единый каталог тортов: карточка открывает фиксированный паспорт торта
+ * (без выбора веса и начинки), переключатель фото «Целый торт ↔ В разрезе» и простую заявку.
  */
 export function GallerySection({
   items,
@@ -77,14 +76,6 @@ export function GallerySection({
   );
 
   const modalOpen = activeCake !== null || isCustomModalOpen;
-
-  const selectedShape = config?.shapes.find((s) => s.slug === draft?.shapeSlug);
-  const selectedFilling = config?.fillings.find((f) => f.slug === draft?.fillingSlug);
-
-  const estimate = useMemo(() => {
-    if (!config || !draft) return null;
-    return cakePriceCalculator.calculate(config, draft);
-  }, [config, draft]);
 
   const openCakeModal = (item: CakePortfolioItem) => {
     setErrorMessage(null);
@@ -143,7 +134,18 @@ export function GallerySection({
 
     setIsSubmitting(true);
     try {
-      const result = await orderApiService.submitOrder(draft, referenceFile);
+      const payload: CakeDraft = activeCake
+        ? {
+            ...draft,
+            referenceCakeSlug: activeCake.slug,
+            referenceCakeName: activeCake.name,
+            shapeSlug: activeCake.shape_slug || draft.shapeSlug,
+            fillingSlug: activeCake.filling_slug || draft.fillingSlug,
+            weightKg: activeCake.weight_kg,
+          }
+        : draft;
+
+      const result = await orderApiService.submitOrder(payload, referenceFile);
       setCreatedOrder(result);
       setReferenceFile(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -169,8 +171,8 @@ export function GallerySection({
               Торты под <em>любой повод</em> — от бенто до свадьбы
             </h2>
             <p className="section-lead">
-              Нажми на любой торт, чтобы глянуть фото снаружи и в разрезе, выбрать вес и сразу
-              оставить заявку — без лишних копий того же каталога ниже по странице.
+              Нажми на любой торт, чтобы посмотреть его снаружи и в разрезе, узнать начинку и
+              примерный вес, и сразу оставить заявку.
             </p>
           </RevealBlock>
 
@@ -221,7 +223,7 @@ export function GallerySection({
                   <p>{item.description}</p>
 
                   <div className="gallery-meta">
-                    <span>{Formatters.weight(item.weight_kg)}</span>
+                    <span>~{Formatters.weight(item.weight_kg)}</span>
                     {item.filling_name && <span>{item.filling_name}</span>}
                   </div>
 
@@ -240,7 +242,7 @@ export function GallerySection({
           </AnimatePresence>
         </motion.div>
 
-        {/* Компактный CTA для нестандартной идеи вместо дублирующего блока */}
+        {/* Компактный блок для нестандартной идеи */}
         <RevealBlock delay={0.1}>
           <div className="custom-cake-banner">
             <div>
@@ -270,7 +272,7 @@ export function GallerySection({
         </RevealBlock>
       </div>
 
-      {/* Единое окно просмотра торта (целый ↔ разрез) и оформления заявки */}
+      {/* Окно просмотра готового торта (целый ↔ разрез + факты + заявка) */}
       <AnimatePresence>
         {modalOpen && (
           <motion.div
@@ -335,13 +337,15 @@ export function GallerySection({
                     />
                   ) : (
                     <div className="photo-missing-box">
-                      <Camera size={28} />
-                      <strong>Разрез этого торта ещё не снят</strong>
-                      <span>
-                        Сгенерируем парный разрез строго под внешний вид «{activeCake.name}»
-                        (или добавим реальный снимок при запуске), чтобы он не расходился с
-                        тортом снаружи.
-                      </span>
+                      <Camera size={30} />
+                      <strong>Загрузи фото разреза</strong>
+                      <code className="placeholder-filename dark">
+                        {activeCake.expected_cutaway_filename}
+                      </code>
+                      <small className="placeholder-path">
+                        Положи файл (.jpg / .png / .webp) в папку backend/media/seed/ и обнови
+                        страницу — оно подтянется само.
+                      </small>
                     </div>
                   )}
                 </div>
@@ -362,7 +366,7 @@ export function GallerySection({
                         <small>Торт</small>
                         <strong>
                           {activeCake ? `${activeCake.name} · ` : ""}
-                          {createdOrder.filling_name}, {Formatters.weight(createdOrder.weight_kg)}
+                          {createdOrder.filling_name}, ~{Formatters.weight(createdOrder.weight_kg)}
                         </strong>
                       </div>
                       <div>
@@ -372,10 +376,12 @@ export function GallerySection({
                       <div>
                         <small>Оценка</small>
                         <strong>
-                          {Formatters.priceRange(
-                            createdOrder.estimated_min,
-                            createdOrder.estimated_max,
-                          )}
+                          {activeCake
+                            ? `~${Formatters.price(activeCake.approximate_price)}`
+                            : Formatters.priceRange(
+                                createdOrder.estimated_min,
+                                createdOrder.estimated_max,
+                              )}
                         </strong>
                       </div>
                     </div>
@@ -384,8 +390,7 @@ export function GallerySection({
                     </button>
                   </div>
                 ) : (
-                  draft &&
-                  estimate && (
+                  draft && (
                     <form className="modal-order-form" onSubmit={handleSubmit}>
                       <div>
                         <span className="eyebrow">
@@ -395,68 +400,25 @@ export function GallerySection({
                         <p className="modal-order-desc">
                           {activeCake
                             ? activeCake.description
-                            : "Прикрепи фото или эскиз, напиши пожелания — обсудим всё лично."}
+                            : "Прикрепи фото или эскиз и опиши, какой торт нужен — обсудим всё лично."}
                         </p>
                       </div>
 
-                      <div className="modal-price-banner">
-                        <div>
-                          <small>Ориентир цены</small>
-                          <strong>
-                            {Formatters.priceRange(estimate.totalMin, estimate.totalMax)}
-                          </strong>
-                        </div>
-                        <span className="modal-servings-pill">
-                          {Formatters.weight(draft.weightKg)} · {estimate.servingsMin}–
-                          {estimate.servingsMax} порц.
-                        </span>
-                      </div>
-
-                      {selectedShape && (
-                        <div className="control-group compact">
-                          <label className="control-label" htmlFor="modal-weight-slider">
-                            Вес торта: <strong>{Formatters.weight(draft.weightKg)}</strong>
-                          </label>
-                          <input
-                            id="modal-weight-slider"
-                            type="range"
-                            className="craft-slider"
-                            min={selectedShape.min_weight_kg}
-                            max={selectedShape.max_weight_kg}
-                            step={selectedShape.weight_step_kg}
-                            value={draft.weightKg}
-                            onChange={(e) =>
-                              onUpdateDraft((prev) => ({
-                                ...prev,
-                                weightKg: Number(e.target.value),
-                              }))
-                            }
-                          />
-                        </div>
-                      )}
-
-                      {config && (
-                        <div className="control-group compact">
-                          <label className="control-label" htmlFor="modal-filling-select">
-                            Начинка
-                          </label>
-                          <select
-                            id="modal-filling-select"
-                            className="craft-input"
-                            value={draft.fillingSlug}
-                            onChange={(e) =>
-                              onUpdateDraft((prev) => ({
-                                ...prev,
-                                fillingSlug: e.target.value,
-                              }))
-                            }
-                          >
-                            {config.fillings.map((f) => (
-                              <option key={f.slug} value={f.slug}>
-                                {f.name} ({f.price_per_kg} ₽/кг)
-                              </option>
-                            ))}
-                          </select>
+                      {/* Для готового торта — только фиксированные факты без выбора веса/начинки */}
+                      {activeCake && (
+                        <div className="cake-facts-card">
+                          <div>
+                            <small>Начинка</small>
+                            <strong>{activeCake.filling_name || "Классическая"}</strong>
+                          </div>
+                          <div>
+                            <small>Примерный вес</small>
+                            <strong>~{Formatters.weight(activeCake.weight_kg)}</strong>
+                          </div>
+                          <div>
+                            <small>Ориентир цены</small>
+                            <strong>~{Formatters.price(activeCake.approximate_price)}</strong>
+                          </div>
                         </div>
                       )}
 
@@ -557,41 +519,43 @@ export function GallerySection({
                         />
                       </div>
 
-                      <div className="file-upload-row">
-                        <input
-                          ref={fileInputRef}
-                          type="file"
-                          accept="image/*"
-                          id="modal-ref-upload"
-                          className="hidden-file-input"
-                          onChange={(e) => setReferenceFile(e.target.files?.[0] ?? null)}
-                        />
-                        <label htmlFor="modal-ref-upload" className="file-upload-label">
-                          <ImagePlus size={16} />
-                          {referenceFile ? referenceFile.name : "Прикрепить фото-референс"}
-                        </label>
-                        {referenceFile && (
-                          <button
-                            type="button"
-                            className="file-clear-btn"
-                            onClick={() => {
-                              setReferenceFile(null);
-                              if (fileInputRef.current) fileInputRef.current.value = "";
-                            }}
-                            aria-label="Удалить файл"
-                          >
-                            <Trash2 size={15} />
-                          </button>
-                        )}
-                      </div>
+                      {!activeCake && (
+                        <div className="file-upload-row">
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            id="modal-ref-upload"
+                            className="hidden-file-input"
+                            onChange={(e) => setReferenceFile(e.target.files?.[0] ?? null)}
+                          />
+                          <label htmlFor="modal-ref-upload" className="file-upload-label">
+                            <ImagePlus size={16} />
+                            {referenceFile ? referenceFile.name : "Прикрепить фото или эскиз"}
+                          </label>
+                          {referenceFile && (
+                            <button
+                              type="button"
+                              className="file-clear-btn"
+                              onClick={() => {
+                                setReferenceFile(null);
+                                if (fileInputRef.current) fileInputRef.current.value = "";
+                              }}
+                              aria-label="Удалить файл"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          )}
+                        </div>
+                      )}
 
                       <textarea
                         rows={2}
                         className="craft-input"
                         placeholder={
-                          selectedFilling
-                            ? `Пожелания, надпись или детали (начинка: ${selectedFilling.name})`
-                            : "Пожелания к торту"
+                          activeCake
+                            ? "Комментарий к заказу (например, надпись или время)"
+                            : "Опиши идею, примерный вес и желаемую начинку"
                         }
                         value={draft.comment}
                         onChange={(e) =>
@@ -608,7 +572,7 @@ export function GallerySection({
                           disabled={isSubmitting}
                         >
                           <Send size={16} />
-                          {isSubmitting ? "Отправляем..." : "Оставить заявку"}
+                          {isSubmitting ? "Отправляем..." : "Заказать этот торт"}
                         </button>
                         <a
                           href="https://t.me/ms_AriyA"

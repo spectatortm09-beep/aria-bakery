@@ -32,6 +32,7 @@ export interface MenuItem {
   is_available_here: boolean;
   branch_note: string;
   image_url: string | null;
+  expected_image_filename: string;
   branch_status: BranchAvailability[];
 }
 

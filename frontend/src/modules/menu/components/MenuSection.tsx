@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, Flame, MapPin, Phone, Search, Sparkles, UtensilsCrossed } from "lucide-react";
+import { Camera, Clock, Flame, MapPin, Phone, Search, Sparkles, UtensilsCrossed } from "lucide-react";
 import { Formatters } from "../../../core/Formatters";
 import { ChalkTag } from "../../../shared/components/ChalkTag";
 import { RevealBlock } from "../../../shared/components/RevealBlock";
@@ -242,16 +242,23 @@ export function MenuSection({
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className={`menu-item-card has-photo-layout ${!item.is_available_here ? "is-stopped" : ""}`}
                 >
-                  {item.image_url && (
-                    <div className="menu-card-media">
+                  <div className="menu-card-media">
+                    {item.image_url ? (
                       <img src={item.image_url} alt={item.name} className="menu-card-img" />
-                      <div className="menu-card-price-float">
-                        <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
-                          {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
-                        </ChalkTag>
+                    ) : (
+                      <div className="menu-card-placeholder">
+                        <Camera size={22} />
+                        <span className="placeholder-label">Добавь фото</span>
+                        <code className="placeholder-filename">{item.expected_image_filename}</code>
+                        <small className="placeholder-path">backend/media/seed/</small>
                       </div>
+                    )}
+                    <div className="menu-card-price-float">
+                      <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
+                        {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
+                      </ChalkTag>
                     </div>
-                  )}
+                  </div>
 
                   <div className="menu-card-content">
                     <div className="menu-item-top">
@@ -266,24 +273,13 @@ export function MenuSection({
                         </div>
                         <h3 className="menu-item-title">{item.name}</h3>
                       </div>
-
-                      {!item.image_url && (
-                        <div className="menu-price-col">
-                          <ChalkTag compact variant={item.is_available_here ? "default" : "muted"}>
-                            {item.is_available_here ? Formatters.price(item.display_price) : "Стоп"}
-                          </ChalkTag>
-                          {item.weight_or_volume && (
-                            <span className="menu-weight">{item.weight_or_volume}</span>
-                          )}
-                        </div>
-                      )}
                     </div>
 
                     <p className="menu-item-desc">{item.description}</p>
 
                     <div className="menu-item-foot">
                       <div className="menu-tag-row">
-                        {item.image_url && item.weight_or_volume && (
+                        {item.weight_or_volume && (
                           <span className="paper-tag">{item.weight_or_volume}</span>
                         )}
                         {item.tags.map((tag) => (

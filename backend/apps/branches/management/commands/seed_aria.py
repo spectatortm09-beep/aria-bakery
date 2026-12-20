@@ -149,10 +149,10 @@ class AriaSeeder:
             ("ptichka-candy", "vitrina", "Птичка-конфетка", 40, "35 г", MenuItem.AvailabilityKind.SHOWCASE, "Маленькая конфетка на один-два укуса, чтобы взять с собой к кофе.", ["к эспрессо"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("mousse-eskimo", "vitrina", "Муссовое эскимо", 180, "90 г", MenuItem.AvailabilityKind.SHOWCASE, "Нежный мусс внутри и тонкий хруст глазури — дети разбирают первым.", ["детям"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("donut-pistachio", "donuts-bake", "Пончик фисташка-лимон", 160, "95 г", MenuItem.AvailabilityKind.SHOWCASE, "Воздушный бриошь-пончик в фисташковой глазури с дроблёным орехом и цедрой.", ["хит"], True, "coffee_donuts.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
-            ("donut-berry", "donuts-bake", "Пончик ягодный", 150, "95 г", MenuItem.AvailabilityKind.SHOWCASE, "Мягкое тесто, розовая ягодная глазурь и крошка сублимированной малины.", ["свежая партия"], False, "coffee_donuts.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("donut-berry", "donuts-bake", "Пончик ягодный", 150, "95 г", MenuItem.AvailabilityKind.SHOWCASE, "Мягкое тесто, розовая ягодная глазурь и крошка сублимированной малины.", ["свежая партия"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("buns-daily", "donuts-bake", "Сдобные булочки дня", 140, "110 г", MenuItem.AvailabilityKind.SHOWCASE, "Утренняя выпечка с корицей, маком или ореховой крошкой.", ["утром тёплые"], False, None, {"pushkina": (True, None, "Свежая партия с 08:30"), "kalinina": (True, None, "")}),
-            ("cappuccino", "coffee", "Капучино", 180, "250 / 350 мл", MenuItem.AvailabilityKind.TO_ORDER, "Сбалансированный эспрессо и плотная глянцевая пенка без кипятка и горечи.", ["хит"], True, "espresso_bar.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
-            ("latte", "coffee", "Латте с рисунком", 195, "300 мл", MenuItem.AvailabilityKind.TO_ORDER, "Мягкий молочный кофе — можно на альтернативном молоке.", ["нежный"], True, "coffee_donuts.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("cappuccino", "coffee", "Капучино", 180, "250 / 350 мл", MenuItem.AvailabilityKind.TO_ORDER, "Сбалансированный эспрессо и плотная глянцевая пенка без кипятка и горечи.", ["хит"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("latte", "coffee", "Латте с рисунком", 195, "300 мл", MenuItem.AvailabilityKind.TO_ORDER, "Мягкий молочный кофе — можно на альтернативном молоке.", ["нежный"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("espresso-double", "coffee", "Двойной эспрессо", 140, "60 мл", MenuItem.AvailabilityKind.TO_ORDER, "Плотный шот с яркой крема и орехово-шоколадным профилем.", ["бодрит"], False, "espresso_bar.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("raf-seasonal", "coffee", "Раф солёная карамель", 240, "300 мл", MenuItem.AvailabilityKind.SEASONAL, "Сливочный раф с домашней карамелью и щепоткой морской соли.", ["сезонный"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("ice-citrus", "coffee", "Лимонад цитрус-мята", 210, "400 мл", MenuItem.AvailabilityKind.TO_ORDER, "Освежающий домашний лимонад из свежего сока, без приторного сиропа.", ["освежает"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
@@ -183,6 +183,9 @@ class AriaSeeder:
             )
             if img:
                 self._attach_seed_image(item, img, replace=(img == "menu_pavlova_cheese.jpg"))
+            elif item.image:
+                # Очищаем старые дублирующиеся фото, чтобы для позиции отображалась честная заглушка с именем файла
+                item.image.delete(save=True)
             # Синхронизируем наличие по точкам строго по описанию
             item.branch_availabilities.exclude(branch__slug__in=branch_map.keys()).delete()
             for b_slug, (is_avail, price_override, note) in branch_map.items():

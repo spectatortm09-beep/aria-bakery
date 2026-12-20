@@ -1,5 +1,6 @@
 """Сериализаторы справочников конструктора, галереи и калькулятора цен."""
 from rest_framework import serializers
+from core.media_helpers import SeedMediaResolver
 from .models import CakeDecorOption, CakeFilling, CakePortfolioItem, CakeShape
 
 
@@ -70,6 +71,7 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
     suggested_decor_slugs = serializers.SerializerMethodField()
     image_url = serializers.SerializerMethodField()
     cutaway_image_url = serializers.SerializerMethodField()
+    expected_cutaway_filename = serializers.SerializerMethodField()
 
     class Meta:
         model = CakePortfolioItem
@@ -91,6 +93,7 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
             "suggested_decor_slugs",
             "image_url",
             "cutaway_image_url",
+            "expected_cutaway_filename",
             "is_featured",
         )
 
@@ -105,9 +108,12 @@ class CakePortfolioItemSerializer(serializers.ModelSerializer):
 
     def get_cutaway_image_url(self, obj: CakePortfolioItem) -> str | None:
         request = self.context.get("request")
-        if obj.cutaway_image and request:
-            return request.build_absolute_uri(obj.cutaway_image.url)
-        return obj.cutaway_image.url if obj.cutaway_image else None
+        if obj.cutaway_image:
+            return request.build_absolute_uri(obj.cutaway_image.url) if request else obj.cutaway_image.url
+        return SeedMediaResolver.resolve_seed_url("cutaway", obj.slug, request=request)
+
+    def get_expected_cutaway_filename(self, obj: CakePortfolioItem) -> str:
+        return SeedMediaResolver.expected_filename("cutaway", obj.slug)
 
 
 class CakeEstimateRequestSerializer(serializers.Serializer):

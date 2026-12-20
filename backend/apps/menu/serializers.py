@@ -1,5 +1,6 @@
 """Сериализаторы меню и категорий с учётом цен и наличия на точке."""
 from rest_framework import serializers
+from core.media_helpers import SeedMediaResolver
 from .models import BranchMenuAvailability, MenuCategory, MenuItem
 
 
@@ -27,6 +28,7 @@ class MenuItemSerializer(serializers.ModelSerializer):
         read_only=True,
     )
     image_url = serializers.SerializerMethodField()
+    expected_image_filename = serializers.SerializerMethodField()
     branch_status = BranchAvailabilitySerializer(
         source="branch_availabilities",
         many=True,
@@ -55,6 +57,7 @@ class MenuItemSerializer(serializers.ModelSerializer):
             "is_available_here",
             "branch_note",
             "image_url",
+            "expected_image_filename",
             "branch_status",
         )
 
@@ -83,6 +86,9 @@ class MenuItemSerializer(serializers.ModelSerializer):
 
     def get_image_url(self, obj: MenuItem) -> str | None:
         request = self.context.get("request")
-        if obj.image and request:
-            return request.build_absolute_uri(obj.image.url)
-        return obj.image.url if obj.image else None
+        if obj.image:
+            return request.build_absolute_uri(obj.image.url) if request else obj.image.url
+        return SeedMediaResolver.resolve_seed_url("menu", obj.slug, request=request)
+
+    def get_expected_image_filename(self, obj: MenuItem) -> str:
+        return SeedMediaResolver.expected_filename("menu", obj.slug)
