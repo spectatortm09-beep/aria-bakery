@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import { AlertTriangle, Coffee } from "lucide-react";
 import { MarqueeTicker } from "../shared/components/MarqueeTicker";
 import { Footer } from "../shared/components/Footer";
+import { SitePreloader } from "../shared/components/SitePreloader";
 import { branchApiService } from "../modules/branches/BranchApiService";
 import { BranchesSection } from "../modules/branches/components/BranchesSection";
 import { Header } from "../modules/branches/components/Header";
@@ -38,8 +39,37 @@ export function App() {
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
 
   const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [fontsReady, setFontsReady] = useState(false);
+  const [minDelayDone, setMinDelayDone] = useState(false);
   const [isMenuLoading, setIsMenuLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Ждём загрузку шрифтов (но не дольше 1.8 с, чтобы сайт не завис при медленной сети)
+  useEffect(() => {
+    let active = true;
+    const minTimer = window.setTimeout(() => {
+      if (active) setMinDelayDone(true);
+    }, 320);
+    const safetyTimer = window.setTimeout(() => {
+      if (active) setFontsReady(true);
+    }, 1800);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (active) setFontsReady(true);
+      });
+    } else {
+      setFontsReady(true);
+    }
+
+    return () => {
+      active = false;
+      window.clearTimeout(minTimer);
+      window.clearTimeout(safetyTimer);
+    };
+  }, []);
+
+  const showPreloader = isInitialLoading || !fontsReady || !minDelayDone;
 
   // Первичная загрузка общих данных из Django API
   useEffect(() => {
@@ -118,6 +148,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SitePreloader visible={showPreloader} />
       <div className="app-shell">
         <Header
           branches={branches}
