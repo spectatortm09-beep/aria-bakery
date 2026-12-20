@@ -33,7 +33,18 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand-mark" aria-label="АриЯ — на главную">
+        <a
+          href="#top"
+          className="brand-mark"
+          aria-label="АриЯ — на главную"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.location.hash) {
+              window.history.replaceState(null, "", window.location.pathname);
+            }
+          }}
+        >
           <span className="brand-word">АриЯ</span>
           <span className="brand-sub">мастерская сладостей · георгиевск</span>
         </a>

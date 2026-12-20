@@ -443,6 +443,7 @@
 /* ================== SECTIONS ================== */
 .section-band {
   padding: clamp(48px, 5.5vw, 76px) 0;
+  scroll-margin-top: 72px;
 }
 
 #gallery.section-band {
