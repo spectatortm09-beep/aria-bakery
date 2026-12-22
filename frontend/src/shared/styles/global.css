@@ -11,6 +11,7 @@ html {
   color: var(--ink-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -22,6 +23,12 @@ body {
     radial-gradient(rgba(33, 64, 50, 0.03) 1px, transparent 0);
   background-size: 38px 38px, 56px 56px;
   background-position: 0 0, 18px 22px;
+  overflow-x: clip;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -63,6 +70,7 @@ a {
   content: "";
   width: 24px;
   height: 1.5px;
+  flex-shrink: 0;
   background: currentColor;
 }
 
@@ -202,5 +210,21 @@ a {
 @media (max-width: 720px) {
   .container {
     width: calc(100% - 28px);
+  }
+  .section-title {
+    font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+    line-height: 1.04;
+  }
+  .section-lead {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
+  }
+  .btn {
+    padding: 13px 20px;
+    font-size: 0.9rem;
   }
 }

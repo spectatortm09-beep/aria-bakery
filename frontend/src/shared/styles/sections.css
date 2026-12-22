@@ -597,12 +597,18 @@
 
 .branch-address {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   margin: 8px 0 0;
   font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--ink-muted);
+}
+
+.branch-address svg {
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .branch-check {
@@ -2623,14 +2629,16 @@
   position: absolute;
   top: 14px;
   right: 14px;
+  z-index: 25;
   width: 38px;
   height: 38px;
   display: grid;
   place-items: center;
-  border: 0;
+  border: 1px solid rgba(34, 25, 20, 0.08);
   border-radius: 50%;
-  background: rgba(252, 248, 242, 0.92);
+  background: rgba(252, 248, 242, 0.95);
   color: var(--ink-primary);
+  box-shadow: 0 6px 18px rgba(20, 15, 12, 0.16);
   cursor: pointer;
 }
 
@@ -2802,10 +2810,105 @@
   }
 }
 
+.mobile-branch-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  margin-bottom: 6px;
+  background: var(--bg-paper-deep);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-pill);
+}
+
+.mobile-branch-toggle .header-branch-btn {
+  padding: 9px 12px;
+  font-size: 0.86rem;
+}
+
 @media (max-width: 720px) {
   .header-cta,
   .header-branch-toggle {
     display: none;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+  }
+  .brand-sub-only {
+    font-size: 0.62rem;
+    line-height: 1.25;
+    max-width: 190px;
+  }
+  .hero-section {
+    min-height: 0;
+    padding: 16px 0 28px;
+  }
+  .hero-meta-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 0;
+  }
+  .hero-title.hero-brand-display {
+    margin-top: 10px;
+    font-size: clamp(3.3rem, 15vw, 4.4rem);
+  }
+  .hero-brand-sub {
+    letter-spacing: 0.16em;
+    font-size: 0.88rem;
+  }
+  .hero-facade-tags {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+  .hero-lead {
+    min-height: 0;
+    margin-top: 12px;
+    font-size: 0.93rem;
+  }
+  .hero-cta-row {
+    margin-top: 18px;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+  .hero-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 0;
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+  .hero-facts strong {
+    font-size: 1.08rem;
+    white-space: nowrap;
+  }
+  .hero-facts span {
+    font-size: 0.72rem;
+    line-height: 1.28;
+  }
+  .hero-visual {
+    padding: 4px 0 0;
+  }
+  .hero-main-frame {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    border-width: 4px;
+  }
+  .hero-floating-card {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+  }
+  .marquee {
+    padding: 12px 0;
+  }
+  .marquee-item {
+    font-size: 1.18rem;
+    gap: 12px;
+  }
+  .marquee-track {
+    gap: 28px;
   }
   .branches-grid,
   .menu-items-grid,
@@ -2818,33 +2921,162 @@
   .sliders-grid,
   .color-swatches-row,
   .decor-grid,
-  .form-grid-2,
-  .lightbox-card {
+  .form-grid-2 {
     grid-template-columns: 1fr;
   }
-  .hero-meta-row {
-    flex-wrap: wrap;
+  .branch-body {
+    padding: 20px;
   }
-  .hero-lead {
-    min-height: 0;
-  }
-  .hero-visual {
-    padding: 12px 0 36px;
-  }
-  .hero-floating-card {
-    position: static;
-    margin-top: 14px;
-    transform: none !important;
-  }
-  .hero-chalk-bottom {
-    display: none;
-  }
-  .hero-facts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+  .branch-title {
+    font-size: 1.7rem;
   }
   .branch-features {
     grid-template-columns: 1fr;
+  }
+  .branch-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .branch-actions .btn {
+    width: 100%;
+  }
+  .branch-switcher {
+    width: 100%;
+  }
+  .branch-switch-btn {
+    padding: 10px 10px;
+  }
+  .branch-switch-label strong {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .branch-switch-label small {
+    font-size: 0.67rem;
+    white-space: nowrap;
+  }
+  .branch-interior-showcase {
+    padding: 10px;
+  }
+  .interior-photo-card {
+    height: 220px;
+  }
+  .interior-meta-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .interior-meta-strip strong {
+    display: block;
+    margin-right: 0;
+    margin-bottom: 2px;
+  }
+  .interior-meta-right {
+    gap: 8px 14px;
+  }
+  .menu-toolbar {
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .category-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+  .menu-search-controls {
+    width: 100%;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 0;
+  }
+  .search-box input {
+    width: 100%;
+    min-width: 0;
+  }
+  .hit-toggle {
+    flex-shrink: 0;
+  }
+  .gallery-header {
+    gap: 16px;
+  }
+  .gallery-grid {
+    margin-top: 22px;
+    gap: 18px;
+  }
+  .custom-cake-banner {
+    padding: 22px 18px;
+    margin-top: 24px;
+  }
+  .custom-cake-banner h3 {
+    font-size: 1.65rem;
+  }
+  .custom-cake-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .custom-cake-actions .btn {
+    width: 100%;
+  }
+  .modal-backdrop {
+    padding: 12px;
+    align-items: center;
+  }
+  .lightbox-card,
+  .lightbox-card.is-cake-order,
+  .lightbox-card.is-custom-order {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lightbox-photo-col {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 3.2;
+    flex-shrink: 0;
+  }
+  .lightbox-img {
+    min-height: 0;
+    height: 100%;
+  }
+  .photo-missing-box {
+    min-height: 0;
+    height: 100%;
+    padding: 24px 18px;
+  }
+  .lightbox-info,
+  .lightbox-info.modal-order-col {
+    justify-content: flex-start;
+    max-height: none;
+    overflow: visible;
+    padding: 18px 16px 22px;
+  }
+  .modal-order-form h3 {
+    font-size: 1.65rem;
+  }
+  .modal-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal-submit-row .btn {
+    width: 100%;
+    white-space: nowrap;
   }
   .visualizer-footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2852,7 +3084,12 @@
   .step-tabs {
     grid-template-columns: 1fr;
   }
-  .search-box input {
-    width: 140px;
+  .site-footer {
+    padding: 44px 0 24px;
+  }
+  .footer-bottom {
+    margin-top: 28px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

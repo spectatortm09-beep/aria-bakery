@@ -114,6 +114,35 @@ export function Header({ branches, activeBranchSlug, onSelectBranch }: HeaderPro
           exit={{ opacity: 0, y: -12 }}
         >
           <div className="container mobile-drawer-inner">
+            {branches.length > 0 && (
+              <div className="mobile-branch-toggle" role="tablist" aria-label="Выбор точки">
+                <span
+                  className="header-branch-pill"
+                  aria-hidden="true"
+                  style={{
+                    transform: `translateX(${Math.max(0, branches.findIndex((b) => b.slug === activeBranchSlug)) * 100}%)`,
+                  }}
+                />
+                {branches.map((branch) => {
+                  const active = branch.slug === activeBranchSlug;
+                  return (
+                    <button
+                      key={branch.slug}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={`header-branch-btn ${active ? "is-active" : ""}`}
+                      onClick={() => onSelectBranch(branch.slug)}
+                    >
+                      <span className="header-branch-text">
+                        <MapPin size={12} />
+                        {branch.slug === "pushkina" ? "Пушкина" : "Калинина"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}

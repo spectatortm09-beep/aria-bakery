@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -76,6 +76,20 @@ export function GallerySection({
   );
 
   const modalOpen = activeCake !== null || isCustomModalOpen;
+
+  // Закрытие модального окна по Escape
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveCake(null);
+        setIsCustomModalOpen(false);
+        setErrorMessage(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
 
   const openCakeModal = (item: CakePortfolioItem) => {
     setErrorMessage(null);
