@@ -11,6 +11,7 @@ interface BranchHeroContent {
   ratingLabel: string;
   eyebrow: string;
   lead: string;
+  leadMobile: string;
   photoUrl: string;
   photoAlt: string;
   photoCaption: string;
@@ -25,6 +26,7 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
     ratingLabel: "4.9 · Яндекс.Карты",
     eyebrow: "Пушкина, 68 · кондитерская",
     lead: "Кондитерская с ежедневной витриной свежих десертов, хорошим кофе с 08:00 и выдачей заказных тортов по всему КМВ. Без пафоса и лишней приторности.",
+    leadMobile: "Свежая витрина десертов, кофе с 08:00 и торты на заказ по КМВ.",
     photoUrl: "/media/seed/hero_bakery.jpg",
     photoAlt: "Интерьер кондитерской АриЯ на Пушкина, 68: витрина с десертами, кирпичная стена и эспрессо-бар",
     photoCaption: "Интерьер · Пушкина, 68 (демо-визуал)",
@@ -41,6 +43,7 @@ const BRANCH_HERO_MAP: Record<string, BranchHeroContent> = {
     ratingLabel: "4.2 · Яндекс.Карты",
     eyebrow: "Калинина, 105/1 · кафе и кухня",
     lead: "Уютное кафе со своей кухней: с утра готовим шакшуку и блины, днём — Том-Ям, пиццу, пасту и WOK. Можно спокойно посидеть с кофе или с ноутбуком.",
+    leadMobile: "Завтраки и кухня весь день: шакшука, Том-Ям, паста, пицца и WOK.",
     photoUrl: "/media/seed/branch_kalinina.jpg",
     photoAlt: "Интерьер кафе АриЯ на Калинина, 105/1: кирпичные стены, зелёный диван и картины",
     photoCaption: "Интерьер · Калинина, 105/1 (демо-визуал)",
@@ -100,7 +103,8 @@ export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              {content.lead}
+              <span className="hero-lead-desktop">{content.lead}</span>
+              <span className="hero-lead-mobile">{content.leadMobile}</span>
             </motion.p>
           </AnimatePresence>
 
@@ -112,7 +116,7 @@ export function HeroSection({ branches, activeBranchSlug }: HeroSectionProps) {
             <a href="#menu" className="btn btn-ghost">
               <Coffee size={18} />
               Меню по точкам
-              <ArrowDownRight size={16} />
+              <ArrowDownRight size={16} className="hero-cta-arrow" />
             </a>
           </div>
 
