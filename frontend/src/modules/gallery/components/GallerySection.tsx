@@ -249,7 +249,7 @@ export function GallerySection({
                     onClick={() => openCakeModal(item)}
                   >
                     <Sparkles size={15} />
-                    Смотреть и заказать
+                    Подробнее
                     <ArrowUpRight size={15} />
                   </button>
                 </div>
