@@ -60,7 +60,7 @@ export function Footer({ branches }: FooterProps) {
 
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Мастерская сладостей «АриЯ» · Демо-макет на React + TypeScript + Django</span>
-        <a href="http://127.0.0.1:8000/admin/" target="_blank" rel="noreferrer">
+        <a href="/admin/" target="_blank" rel="noreferrer">
           Админка Django <ArrowUpRight size={12} />
         </a>
       </div>
