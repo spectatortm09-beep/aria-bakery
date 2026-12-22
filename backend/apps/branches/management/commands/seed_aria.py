@@ -148,19 +148,23 @@ class AriaSeeder:
             ("ptichka-berry", "vitrina", "Птичка ягодная", 200, "120 г", MenuItem.AvailabilityKind.SHOWCASE, "Воздушное птичье молоко с натуральной ягодной кислинкой.", ["лёгкое"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("ptichka-candy", "vitrina", "Птичка-конфетка", 40, "35 г", MenuItem.AvailabilityKind.SHOWCASE, "Маленькая конфетка на один-два укуса, чтобы взять с собой к кофе.", ["к эспрессо"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("mousse-eskimo", "vitrina", "Муссовое эскимо", 180, "90 г", MenuItem.AvailabilityKind.SHOWCASE, "Нежный мусс внутри и тонкий хруст глазури — дети разбирают первым.", ["детям"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("honey-berry-dessert", "vitrina", "Медовое пирожное с ягодами", 210, "135 г", MenuItem.AvailabilityKind.SHOWCASE, "Мягкие медовые коржи с воздушным крем-чизом и свежими ягодами сверху.", ["новинка", "хит"], True, "menu_honey-berry-dessert.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("donut-pistachio", "donuts-bake", "Пончик фисташка-лимон", 160, "95 г", MenuItem.AvailabilityKind.SHOWCASE, "Воздушный бриошь-пончик в фисташковой глазури с дроблёным орехом и цедрой.", ["хит"], True, "coffee_donuts.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("donut-berry", "donuts-bake", "Пончик ягодный", 150, "95 г", MenuItem.AvailabilityKind.SHOWCASE, "Мягкое тесто, розовая ягодная глазурь и крошка сублимированной малины.", ["свежая партия"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("croissant", "donuts-bake", "Круассан классический", 160, "80 г", MenuItem.AvailabilityKind.SHOWCASE, "Слоёный хрустящий круассан на сливочном масле — идеально к утреннему капучино.", ["хит", "к кофе"], True, "menu_croissant.jpg", {"pushkina": (True, None, "С утра тёплые"), "kalinina": (True, None, "")}),
+            ("cookie-chocolate", "donuts-bake", "Печенье шоколадное", 110, "70 г", MenuItem.AvailabilityKind.SHOWCASE, "Мягкое внутри с хрустящей корочкой и насыщенным вкусом тёмного какао.", ["к кофе"], False, "menu_cookie-chocolate.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("cookie-red-velvet", "donuts-bake", "Печенье «Красный бархат»", 120, "70 г", MenuItem.AvailabilityKind.SHOWCASE, "Нежное бархатистое печенье с трещинками и нотками какао.", ["новинка"], False, "menu_cookie-red-velvet.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("buns-daily", "donuts-bake", "Сдобные булочки дня", 140, "110 г", MenuItem.AvailabilityKind.SHOWCASE, "Утренняя выпечка с корицей, маком или ореховой крошкой.", ["утром тёплые"], False, None, {"pushkina": (True, None, "Свежая партия с 08:30"), "kalinina": (True, None, "")}),
-            ("cappuccino", "coffee", "Капучино", 180, "250 / 350 мл", MenuItem.AvailabilityKind.TO_ORDER, "Сбалансированный эспрессо и плотная глянцевая пенка без кипятка и горечи.", ["хит"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("cappuccino", "coffee", "Капучино", 180, "250 / 350 мл", MenuItem.AvailabilityKind.TO_ORDER, "Сбалансированный эспрессо и плотная глянцевая пенка без кипятка и горечи.", ["хит"], True, "menu_cappuccino.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("latte", "coffee", "Латте с рисунком", 195, "300 мл", MenuItem.AvailabilityKind.TO_ORDER, "Мягкий молочный кофе — можно на альтернативном молоке.", ["нежный"], True, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("espresso-double", "coffee", "Двойной эспрессо", 140, "60 мл", MenuItem.AvailabilityKind.TO_ORDER, "Плотный шот с яркой крема и орехово-шоколадным профилем.", ["бодрит"], False, "espresso_bar.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("raf-seasonal", "coffee", "Раф солёная карамель", 240, "300 мл", MenuItem.AvailabilityKind.SEASONAL, "Сливочный раф с домашней карамелью и щепоткой морской соли.", ["сезонный"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
-            ("ice-citrus", "coffee", "Лимонад цитрус-мята", 210, "400 мл", MenuItem.AvailabilityKind.TO_ORDER, "Освежающий домашний лимонад из свежего сока, без приторного сиропа.", ["освежает"], False, None, {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
+            ("ice-citrus", "coffee", "Домашние лимонады", 210, "400 мл", MenuItem.AvailabilityKind.TO_ORDER, "Освежающие лимонады на выбор: цитрус-мята, ягодный или облепиховый.", ["освежает", "хит"], True, "menu_ice-citrus.jpg", {"pushkina": (True, None, ""), "kalinina": (True, None, "")}),
             ("shakshuka", "breakfast", "Шакшука в сковороде", 390, "320 г", MenuItem.AvailabilityKind.TO_ORDER, "Томлёные томаты, сладкий перец, два яйца всмятку, свежая кинза и тосты.", ["хит", "завтрак"], True, "shakshuka.jpg", {"kalinina": (True, None, "Готовим с 08:00")}),
             ("crepes-sweet", "breakfast", "Блины с ягодами и крем-чизом", 290, "240 г", MenuItem.AvailabilityKind.TO_ORDER, "Тонкие домашние блины, нежный крем и тёплый ягодный соус.", ["завтрак"], False, None, {"kalinina": (True, None, "")}),
             ("club-sandwich", "breakfast", "Сытный клаб-сэндвич", 340, "260 г", MenuItem.AvailabilityKind.TO_ORDER, "Поджаренный хлеб, куриное филе, сыр, свежие овощи и соус.", ["навынос"], False, None, {"kalinina": (True, None, "")}),
             ("tom-yum", "hot-kitchen", "Том-Ям с морепродуктами", 490, "380 г", MenuItem.AvailabilityKind.TO_ORDER, "Ароматный кисло-острый суп на кокосовом молоке, подаём с рисом и лаймом.", ["хит", "горячее"], True, None, {"kalinina": (True, None, "Только в зале и навынос")}),
-            ("pasta-carbonara", "hot-kitchen", "Паста с беконом и сыром", 420, "310 г", MenuItem.AvailabilityKind.TO_ORDER, "Сливочная паста, хрустящий бекон и тёртый пармезан.", ["сытно"], False, None, {"kalinina": (True, None, "")}),
+            ("pasta-carbonara", "hot-kitchen", "Паста Карбонара", 420, "310 г", MenuItem.AvailabilityKind.TO_ORDER, "Тальятелле в сливочном соусе с хрустящим беконом, пармезаном и желтком.", ["хит", "сытно"], True, "menu_pasta-carbonara.jpg", {"kalinina": (True, None, "")}),
             ("wok-chicken", "hot-kitchen", "WOK с курицей и овощами", 390, "320 г", MenuItem.AvailabilityKind.TO_ORDER, "Лапша с хрустящими овощами, сочной курицей и кунжутным соусом.", ["быстро"], False, None, {"kalinina": (True, None, "")}),
             ("pizza-caesar", "hot-kitchen", "Римская пицца / Цезарь", 540, "420 г", MenuItem.AvailabilityKind.TO_ORDER, "Тонкая хрустящая основа, курица, салат романо, томаты черри и соус.", ["на компанию"], False, None, {"kalinina": (True, None, "")}),
         ]
@@ -182,7 +186,7 @@ class AriaSeeder:
                 },
             )
             if img:
-                self._attach_seed_image(item, img, replace=(img == "menu_pavlova_cheese.jpg"))
+                self._attach_seed_image(item, img, replace=img.startswith("menu_"))
             elif item.image:
                 # Очищаем старые дублирующиеся фото, чтобы для позиции отображалась честная заглушка с именем файла
                 item.image.delete(save=True)
@@ -234,6 +238,7 @@ class AriaSeeder:
             ("honey-caramel-cake", "Медовик с карамелью", "Тёплый и уютный", "Тонкие ароматные коржи, взбитая сметана и мягкий карамельный акцент.", 1850, "#C9934E", "#F7EBD5", "#B56F28", ["не приторно"], False, None, 4),
             ("red-velvet-cherry", "Красный бархат — вишня", "С кислинкой", "Бархатистые коржи, крем-чиз и цельная пряная вишня в компоте.", 2000, "#8C262E", "#F9F3EC", "#5C111B", ["праздничный"], False, None, 5),
             ("meringue-nut", "Хрустящая меренга — орех", "Текстурный хит", "Ореховые коржи безе, крем маскарпоне и молочный шоколад с фундуком.", 2100, "#DFC8A6", "#F7F1E7", "#7D543D", ["без лишней муки"], False, None, 6),
+            ("cheesecake-ny", "Классический чизкейк", "Нежный сливочный", "Запечённый сливочный сыр на рассыпчатой песочной основе с румяной корочкой.", 1950, "#C7A47A", "#F8F0DC", "#E4BE80", ["хит", "классика"], True, None, 7),
         ]
         fillings = {}
         for slug, name, profile, desc, price, sponge, cream, accent, tags, pop, img, order in fillings_data:
@@ -281,15 +286,21 @@ class AriaSeeder:
             decors[slug] = obj
 
         portfolio_data = [
-            ("berry-date-cake", "Ягодный «21 900 дней»", CakePortfolioItem.Occasion.JUBILEE, "Плотный крем-чиз, свежая голубика с мятой и мазки морской волны с каплей золота — когда юбилей без скучных розочек.", Decimal("2.0"), 4600, "#F5F0E6", "none", "21 900 дней", "round", "vanilla-berry", ["berries", "gold-leaf", "inscription"], "cake_berry.jpg", True, 1),
-            ("crimson-glaze-macarons", "Зеркальная вишня и макаронс", CakePortfolioItem.Occasion.BIRTHDAY, "Глянцевая алая глазурь, лёгкий муссовый баланс и венок из пастельных макаронс.", Decimal("1.5"), 3900, "#A9222B", "none", "", "round", "red-velvet-cherry", ["macarons"], "cake_red_glaze.jpg", True, 2),
-            ("wedding-dusty-rose", "Свадебный с пыльной розой", CakePortfolioItem.Occasion.WEDDING, "Два яруса текстурного крем-чиза, садовые розы и эвкалипт. Берём заказы с доставкой по КМВ.", Decimal("5.0"), 12900, "#F6F1E9", "none", "", "tiered", "pistachio-raspberry", ["flowers", "gold-leaf"], "cake_wedding.jpg", True, 3),
-            ("coquette-ribbons", "Бенто-ленточки", CakePortfolioItem.Occasion.BIRTHDAY, "Лаконичный светлый крем, бусины и тонкие бордовые банты. Идеально на камерный праздник.", Decimal("1.0"), 2700, "#F8F3EC", "none", "Happy day", "bento", "vanilla-berry", ["ribbons", "inscription"], "cake_ribbon.jpg", True, 4),
-            ("nutty-open-meringue", "Открытый ореховый", CakePortfolioItem.Occasion.FUN, "Никакой мастики — только хруст ореховой меренги, шапки маскарпоне и горсть жареного фундука.", Decimal("2.0"), 4500, "#EFE5D6", "chocolate", "", "round", "meringue-nut", ["berries"], "cake_nutty.jpg", True, 5),
+            # 4 новых торта с идеально совпадающими парными фото (целый + разрез)
+            ("red-velvet-cake", "Красный бархат", CakePortfolioItem.Occasion.BIRTHDAY, "Влажные алые коржи с лёгкой ноткой какао, нежный крем-чиз, бархатная крошка и лепестки роз.", Decimal("2.0"), 4200, "#F6EFE2", "none", "", "round", "red-velvet-cherry", ["berries"], "cake_red_velvet.jpg", "cutaway_red-velvet-cake.jpg", True, 1),
+            ("cheesecake-classic", "Чизкейк классический", CakePortfolioItem.Occasion.BIRTHDAY, "Запечённый нежный чизкейк с румяной корочкой на рассыпчатой песочной основе — без приторности.", Decimal("1.5"), 3400, "#F7EBD3", "none", "", "round", "cheesecake-ny", [], "cake_cheesecake.jpg", "cutaway_cheesecake-classic.jpg", True, 2),
+            ("chocolate-truffle-cake", "Шоколадный трюфель", CakePortfolioItem.Occasion.JUBILEE, "Насыщенные тёмные коржи, бархатный шоколадный ганаш и глянцевая сетка сверху.", Decimal("2.0"), 4500, "#4B2E22", "chocolate", "", "round", "chocolate-caramel", [], "cake_chocolate_truffle.jpg", "cutaway_chocolate-truffle-cake.jpg", True, 3),
+            ("honey-medovik-cake", "Медовик классический", CakePortfolioItem.Occasion.JUBILEE, "Много тонких ароматных медовых коржей, нежный сметанный крем и золотистая крошка.", Decimal("2.0"), 3900, "#D3A162", "none", "", "round", "honey-caramel-cake", [], "cake_honey_medovik.jpg", "cutaway_honey-medovik-cake.jpg", True, 4),
+            # Остальные работы из каталога (разрезы подтянутся после добавления файлов)
+            ("berry-date-cake", "Ягодный «21 900 дней»", CakePortfolioItem.Occasion.JUBILEE, "Плотный крем-чиз, свежая голубика с мятой и мазки морской волны с каплей золота — когда юбилей без скучных розочек.", Decimal("2.0"), 4600, "#F5F0E6", "none", "21 900 дней", "round", "vanilla-berry", ["berries", "gold-leaf", "inscription"], "cake_berry.jpg", None, True, 5),
+            ("crimson-glaze-macarons", "Зеркальная вишня и макаронс", CakePortfolioItem.Occasion.BIRTHDAY, "Глянцевая алая глазурь, лёгкий муссовый баланс и венок из пастельных макаронс.", Decimal("1.5"), 3900, "#A9222B", "none", "", "round", "red-velvet-cherry", ["macarons"], "cake_red_glaze.jpg", None, True, 6),
+            ("wedding-dusty-rose", "Свадебный с пыльной розой", CakePortfolioItem.Occasion.WEDDING, "Два яруса текстурного крем-чиза, садовые розы и эвкалипт. Берём заказы с доставкой по КМВ.", Decimal("5.0"), 12900, "#F6F1E9", "none", "", "tiered", "pistachio-raspberry", ["flowers", "gold-leaf"], "cake_wedding.jpg", None, True, 7),
+            ("coquette-ribbons", "Бенто-ленточки", CakePortfolioItem.Occasion.BIRTHDAY, "Лаконичный светлый крем, бусины и тонкие бордовые банты. Идеально на камерный праздник.", Decimal("1.0"), 2700, "#F8F3EC", "none", "Happy day", "bento", "vanilla-berry", ["ribbons", "inscription"], "cake_ribbon.jpg", None, True, 8),
+            ("nutty-open-meringue", "Открытый ореховый", CakePortfolioItem.Occasion.FUN, "Никакой мастики — только хруст ореховой меренги, шапки маскарпоне и горсть жареного фундука.", Decimal("2.0"), 4500, "#EFE5D6", "chocolate", "", "round", "meringue-nut", ["berries"], "cake_nutty.jpg", None, True, 9),
         ]
         active_slugs = [row[0] for row in portfolio_data]
         CakePortfolioItem.objects.exclude(slug__in=active_slugs).delete()
-        for slug, name, occ, desc, weight, approx, color, drip, inscr, shape_k, fill_k, dec_keys, img, feat, order in portfolio_data:
+        for slug, name, occ, desc, weight, approx, color, drip, inscr, shape_k, fill_k, dec_keys, img, cut_img, feat, order in portfolio_data:
             obj, _ = CakePortfolioItem.objects.update_or_create(
                 slug=slug,
                 defaults={
@@ -309,6 +320,8 @@ class AriaSeeder:
             )
             obj.suggested_decor.set([decors[k] for k in dec_keys])
             self._attach_seed_image(obj, img)
+            if cut_img:
+                self._attach_seed_image(obj, cut_img, field_name="cutaway_image", replace=True)
         self.stdout.write(f"Мастерская: {len(shapes)} форм, {len(fillings)} начинок, {len(portfolio_data)} работ")
 
     def seed_reviews(self, branches: dict[str, Branch]) -> None:
